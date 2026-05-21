@@ -1,0 +1,1207 @@
+{
+  "metadata": {
+    "version": "RGS v2.0",
+    "source": "Référentiel Général de Sécurité v2.0 - ANSSI (arrêté du 13 juin 2014)",
+    "extracted_at": "2026-05-21",
+    "note": "Identifiants conformes aux numéros de sections/chapitres présents dans les PDF originaux (le RGS n'utilise pas d'identifiants 'EXI-XX'). Sélection des exigences actionnables pour une entreprise privée."
+  },
+  "sections": [
+    {
+      "id": "corps",
+      "code": "RGS-Corps",
+      "title": "Corps du texte RGS",
+      "source": "RGS_v-2-00_Corps_du_texte.pdf",
+      "description": "Cadre général du RGS : démarche de mise en conformité, règles techniques transverses, recommandations de gouvernance SSI.",
+      "subsections": [
+        {
+          "id": "corps-1",
+          "title": "Démarche de mise en conformité",
+          "items": [
+            {
+              "id": "corps-1-1",
+              "ref": "Chap. 2.1",
+              "title": "Réaliser une analyse des risques",
+              "description": "Identifier les menaces, estimer les impacts et décider des actions à mettre en oeuvre (cadre ISO 27005 / EBIOS recommandé)."
+            },
+            {
+              "id": "corps-1-2",
+              "ref": "Chap. 2.2",
+              "title": "Définir les objectifs de sécurité",
+              "description": "Formaliser les objectifs en disponibilité, intégrité, confidentialité, authentification et traçabilité."
+            },
+            {
+              "id": "corps-1-3",
+              "ref": "Chap. 2.3",
+              "title": "Choisir et mettre en oeuvre des mesures de sécurité adaptées",
+              "description": "Sélectionner des mesures techniques et organisationnelles couvrant les objectifs de sécurité."
+            },
+            {
+              "id": "corps-1-4",
+              "ref": "Chap. 2.4",
+              "title": "Homologuer la sécurité du système d'information",
+              "description": "Prononcer une décision formelle d'homologation appuyée sur un dossier d'homologation avant mise en service."
+            },
+            {
+              "id": "corps-1-5",
+              "ref": "Chap. 2.5",
+              "title": "Mettre en place un suivi opérationnel de la sécurité",
+              "description": "Collecter et analyser les journaux, mener des audits, traiter les incidents, gérer les droits d'accès et la veille."
+            }
+          ]
+        },
+        {
+          "id": "corps-2",
+          "title": "Règles techniques transverses",
+          "items": [
+            {
+              "id": "corps-2-1",
+              "ref": "Chap. 3.1",
+              "title": "Respecter les règles cryptographiques des annexes B1, B2 et B3",
+              "description": "Tout mécanisme cryptographique doit être conforme aux annexes B (mécanismes, gestion de clés, authentification)."
+            },
+            {
+              "id": "corps-2-2",
+              "ref": "Chap. 3.2.a",
+              "title": "Encadrer l'usage des certificats électroniques (PSCE)",
+              "description": "Les certificats utilisés (authentification, signature, cachet, chiffrement) doivent être conformes aux PC Types A2 et A3."
+            },
+            {
+              "id": "corps-2-3",
+              "ref": "Chap. 3.2.b",
+              "title": "Encadrer l'usage de l'horodatage électronique (PSHE)",
+              "description": "Les contremarques de temps doivent être conformes à la Politique d'horodatage type (annexe A5)."
+            },
+            {
+              "id": "corps-2-4",
+              "ref": "Chap. 4",
+              "title": "Sécuriser les accusés d'enregistrement et de réception",
+              "description": "Horodater, signer/cacheter les accusés avec des mécanismes conformes au RGS ; les conserver."
+            }
+          ]
+        },
+        {
+          "id": "corps-3",
+          "title": "Recours aux produits et prestataires qualifiés",
+          "items": [
+            {
+              "id": "corps-3-1",
+              "ref": "Chap. 5.1",
+              "title": "Privilégier les produits de sécurité qualifiés ANSSI",
+              "description": "Recourir aux produits qualifiés élémentaire / standard / renforcé lorsque disponibles ; sinon attester formellement de la conformité au RGS."
+            },
+            {
+              "id": "corps-3-2",
+              "ref": "Chap. 5.2",
+              "title": "Privilégier les prestataires de services de confiance (PSCO) qualifiés",
+              "description": "Recourir à des PSCE, PSHE et prestataires d'audit qualifiés par un organisme habilité."
+            }
+          ]
+        },
+        {
+          "id": "corps-4",
+          "title": "Bonnes pratiques de gouvernance SSI",
+          "items": [
+            {
+              "id": "corps-4-1",
+              "ref": "Chap. 7.1.a",
+              "title": "Organiser les responsabilités SSI",
+              "description": "Mettre en place une chaîne fonctionnelle SSI (RSSI/OSSI/correspondants) avec moyens et délégations formalisés."
+            },
+            {
+              "id": "corps-4-2",
+              "ref": "Chap. 7.1.b",
+              "title": "Mettre en place un SMSI",
+              "description": "Implémenter un système de management de la sécurité de l'information (référentiel ISO 27001 recommandé)."
+            },
+            {
+              "id": "corps-4-3",
+              "ref": "Chap. 7.1.c",
+              "title": "Élaborer une politique de sécurité des SI (PSSI)",
+              "description": "Rédiger, faire valider et maintenir une PSSI générale et/ou déclinée par domaine."
+            },
+            {
+              "id": "corps-4-4",
+              "ref": "Chap. 7.2",
+              "title": "Impliquer la direction dans les décisions SSI",
+              "description": "Faire valider par la direction les objectifs de sécurité, les orientations stratégiques et les investissements SSI."
+            },
+            {
+              "id": "corps-4-5",
+              "ref": "Chap. 7.3",
+              "title": "Intégrer la SSI dans les projets",
+              "description": "Adapter l'effort à l'enjeu et prévoir les livrables SSI dès l'étude d'opportunité (guide GISSIP)."
+            },
+            {
+              "id": "corps-4-6",
+              "ref": "Chap. 7.5",
+              "title": "Former et sensibiliser le personnel",
+              "description": "Former les agents, contractants et tiers à la SSI ; assurer une sensibilisation régulière."
+            },
+            {
+              "id": "corps-4-7",
+              "ref": "Chap. 7.6",
+              "title": "Intégrer la sécurité dans les contrats et les achats",
+              "description": "Inclure les exigences SSI (maintenance, propriété code source, réversibilité, validation/recette, points de contact) dans les appels d'offres."
+            },
+            {
+              "id": "corps-4-8",
+              "ref": "Chap. 7.7",
+              "title": "Maîtriser les risques liés à l'externalisation et au cloud",
+              "description": "Appliquer les prescriptions du guide ANSSI 'Maîtriser les risques de l'infogérance' avec clauses types adaptées."
+            },
+            {
+              "id": "corps-4-9",
+              "ref": "Chap. 7.8",
+              "title": "Mettre en place des mécanismes de défense des SI",
+              "description": "Cartographier les SI et interconnexions, détecter les malveillances, journaliser, conserver les preuves."
+            },
+            {
+              "id": "corps-4-10",
+              "ref": "Chap. 7.10",
+              "title": "Élaborer plans de continuité et de reprise d'activité",
+              "description": "Mettre en oeuvre PCA et PRA documentés, testés et mis à jour régulièrement."
+            },
+            {
+              "id": "corps-4-11",
+              "ref": "Chap. 7.11",
+              "title": "Réaliser des audits réguliers du SI",
+              "description": "Procéder à des audits réguliers de sécurité ; privilégier les prestataires d'audit qualifiés (PASSI, annexe C)."
+            },
+            {
+              "id": "corps-4-12",
+              "ref": "Chap. 7.12",
+              "title": "Réaliser une veille sur les menaces et vulnérabilités",
+              "description": "Suivre les alertes du CERT-FR, des éditeurs et appliquer les correctifs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a2",
+      "code": "RGS-A2",
+      "title": "Annexe A2 - PC Type - Certificats électroniques de personne",
+      "source": "RGS_v-2-0_A2.pdf",
+      "description": "Politique de certification type applicable aux PSCE délivrant des certificats électroniques à des personnes physiques (authentification, signature, chiffrement, double usage). Applicable si l'entreprise opère sa propre AC interne ou exige sa conformité d'un PSCE.",
+      "subsections": [
+        {
+          "id": "a2-1",
+          "title": "Publication d'informations",
+          "items": [
+            {
+              "id": "a2-1-1",
+              "ref": "§II.1-II.4",
+              "title": "Publier la PC, le certificat d'AC et les conditions d'utilisation",
+              "description": "Désigner l'entité publiant la PC, certificats d'AC, LCR/OCSP, conditions d'utilisation ; définir les délais et le contrôle d'accès."
+            }
+          ]
+        },
+        {
+          "id": "a2-2",
+          "title": "Identification et authentification du porteur",
+          "items": [
+            {
+              "id": "a2-2-1",
+              "ref": "§III.1",
+              "title": "Définir les règles de nommage des porteurs",
+              "description": "Types de noms, unicité, gestion des marques déposées et règles de pseudonymisation."
+            },
+            {
+              "id": "a2-2-2",
+              "ref": "§III.2.3",
+              "title": "Valider l'identité d'un individu lors de la demande",
+              "description": "Vérification d'identité du porteur selon le niveau de sécurité (*, **, ***) avec face-à-face le cas échéant."
+            },
+            {
+              "id": "a2-2-3",
+              "ref": "§III.2.5",
+              "title": "Valider l'autorité du demandeur",
+              "description": "Vérifier que le demandeur est habilité à demander un certificat pour le porteur (mandataire de certification)."
+            },
+            {
+              "id": "a2-2-4",
+              "ref": "§III.4",
+              "title": "Identifier et valider une demande de révocation",
+              "description": "Procédure permettant d'authentifier la demande de révocation et son origine."
+            }
+          ]
+        },
+        {
+          "id": "a2-3",
+          "title": "Cycle de vie des certificats",
+          "items": [
+            {
+              "id": "a2-3-1",
+              "ref": "§IV.1",
+              "title": "Encadrer le processus de demande de certificat",
+              "description": "Définir l'origine et les responsabilités pour l'établissement d'une demande de certificat."
+            },
+            {
+              "id": "a2-3-2",
+              "ref": "§IV.3",
+              "title": "Encadrer la délivrance et la remise du certificat",
+              "description": "Actions de l'AC pour la délivrance, notification au porteur et conditions de remise sécurisée."
+            },
+            {
+              "id": "a2-3-3",
+              "ref": "§IV.9",
+              "title": "Gérer la révocation des certificats",
+              "description": "Causes, procédure, délais maximaux de traitement et de publication des LCR (et OCSP le cas échéant)."
+            },
+            {
+              "id": "a2-3-4",
+              "ref": "§IV.9.7-IV.9.9",
+              "title": "Publier des informations d'état des certificats",
+              "description": "Mettre en place LCR (fréquence et durée de validité) et/ou un service OCSP de vérification en ligne."
+            },
+            {
+              "id": "a2-3-5",
+              "ref": "§IV.12",
+              "title": "Encadrer le séquestre et le recouvrement de clés",
+              "description": "Politique de recouvrement (séquestre, encapsulation des clés de session) si applicable."
+            }
+          ]
+        },
+        {
+          "id": "a2-4",
+          "title": "Mesures de sécurité non techniques",
+          "items": [
+            {
+              "id": "a2-4-1",
+              "ref": "§V.1",
+              "title": "Mettre en place des mesures de sécurité physique",
+              "description": "Sites sécurisés : contrôle d'accès, alimentation/climatisation, protection incendie/eau, sauvegardes hors site."
+            },
+            {
+              "id": "a2-4-2",
+              "ref": "§V.2.1-V.2.4",
+              "title": "Définir des rôles de confiance et la séparation des attributions",
+              "description": "Formaliser les rôles, le nombre de personnes par tâche critique et les séparations de fonctions."
+            },
+            {
+              "id": "a2-4-3",
+              "ref": "§V.3",
+              "title": "Encadrer les mesures vis-à-vis du personnel",
+              "description": "Vérification d'antécédents, formation initiale et continue, sanctions, prestataires externes."
+            },
+            {
+              "id": "a2-4-4",
+              "ref": "§V.4",
+              "title": "Mettre en place une journalisation d'audit",
+              "description": "Types d'événements, fréquence de traitement, conservation, protection et sauvegarde des journaux."
+            },
+            {
+              "id": "a2-4-5",
+              "ref": "§V.5",
+              "title": "Archiver les données",
+              "description": "Définir types de données archivées, période, protection, horodatage et procédures de récupération."
+            },
+            {
+              "id": "a2-4-6",
+              "ref": "§V.7",
+              "title": "Gérer reprise sur incident, compromission et sinistre",
+              "description": "Procédures de remontée d'incidents, reprise sur corruption ou compromission, continuité d'activité."
+            },
+            {
+              "id": "a2-4-7",
+              "ref": "§V.8",
+              "title": "Préparer la fin de vie de l'IGC",
+              "description": "Procédures de cessation d'activité de l'AC et transfert/destruction des données."
+            }
+          ]
+        },
+        {
+          "id": "a2-5",
+          "title": "Mesures de sécurité techniques",
+          "items": [
+            {
+              "id": "a2-5-1",
+              "ref": "§VI.1",
+              "title": "Encadrer la génération et l'installation des bi-clés",
+              "description": "Génération, transmission au porteur, tailles de clé, objectifs d'usage."
+            },
+            {
+              "id": "a2-5-2",
+              "ref": "§VI.2",
+              "title": "Protéger les clés privées et les modules cryptographiques",
+              "description": "Modules conformes, contrôle multi-personnes, séquestre, copie de secours, méthodes d'activation/destruction."
+            },
+            {
+              "id": "a2-5-3",
+              "ref": "§VI.2.11",
+              "title": "Utiliser un module cryptographique qualifié",
+              "description": "Niveau de qualification du module cryptographique et des dispositifs de protection des éléments secrets."
+            },
+            {
+              "id": "a2-5-4",
+              "ref": "§VI.4",
+              "title": "Protéger les données d'activation",
+              "description": "Génération, installation et protection des données d'activation des clés privées."
+            },
+            {
+              "id": "a2-5-5",
+              "ref": "§VI.5",
+              "title": "Mettre en place des mesures de sécurité des systèmes informatiques",
+              "description": "Exigences techniques sur les systèmes informatiques de l'IGC ; niveau de qualification."
+            },
+            {
+              "id": "a2-5-6",
+              "ref": "§VI.7",
+              "title": "Mettre en place des mesures de sécurité réseau",
+              "description": "Protection des échanges entre composantes de l'IGC et avec l'extérieur."
+            }
+          ]
+        },
+        {
+          "id": "a2-6",
+          "title": "Audit de conformité",
+          "items": [
+            {
+              "id": "a2-6-1",
+              "ref": "§VIII.1-VIII.5",
+              "title": "Auditer la conformité de l'AC à sa PC",
+              "description": "Audits périodiques par évaluateurs indépendants, suivi des conclusions et communication des résultats."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a3",
+      "code": "RGS-A3",
+      "title": "Annexe A3 - PC Type - Certificats électroniques de services applicatifs",
+      "source": "RGS_v-2-0_A3.pdf (+ errata 2016)",
+      "description": "Politique de certification type applicable aux certificats de services applicatifs (authentification serveur, cachet). Reprend la structure de A2 avec des spécificités pour les machines.",
+      "subsections": [
+        {
+          "id": "a3-1",
+          "title": "Identification du service applicatif",
+          "items": [
+            {
+              "id": "a3-1-1",
+              "ref": "§III.1",
+              "title": "Définir les règles de nommage des services applicatifs",
+              "description": "Format et unicité du nom (FQDN, identifiant organisationnel) pour les certificats serveur ou cachet."
+            },
+            {
+              "id": "a3-1-2",
+              "ref": "§III.2.2",
+              "title": "Valider l'identité de l'organisme demandeur",
+              "description": "Vérifier l'existence et l'identité de l'entité demandant le certificat (statuts, KBis, etc.)."
+            },
+            {
+              "id": "a3-1-3",
+              "ref": "§III.2.3",
+              "title": "Valider la possession du nom de domaine ou de l'identifiant",
+              "description": "Pour les certificats d'authentification serveur, valider que l'organisme contrôle le FQDN."
+            }
+          ]
+        },
+        {
+          "id": "a3-2",
+          "title": "Cycle de vie des certificats de services applicatifs",
+          "items": [
+            {
+              "id": "a3-2-1",
+              "ref": "§IV.1-IV.4",
+              "title": "Encadrer la demande, le traitement et la délivrance",
+              "description": "Processus complet de demande, vérification, génération et remise du certificat au mandataire."
+            },
+            {
+              "id": "a3-2-2",
+              "ref": "§IV.9",
+              "title": "Gérer la révocation des certificats de services applicatifs",
+              "description": "Causes, procédure et délais de traitement des révocations (compromission de clé, fin de service)."
+            }
+          ]
+        },
+        {
+          "id": "a3-3",
+          "title": "Mesures de sécurité",
+          "items": [
+            {
+              "id": "a3-3-1",
+              "ref": "§V",
+              "title": "Appliquer les mesures de sécurité non techniques",
+              "description": "Sécurité physique, rôles de confiance, personnel, journalisation, archivage, reprise sur incident (cf. A2)."
+            },
+            {
+              "id": "a3-3-2",
+              "ref": "§VI",
+              "title": "Appliquer les mesures de sécurité techniques",
+              "description": "Génération et protection des clés privées via modules cryptographiques qualifiés."
+            },
+            {
+              "id": "a3-3-3",
+              "ref": "§VI.3.2 (errata)",
+              "title": "Borner la durée de vie des bi-clés et certificats à 3 ans",
+              "description": "Durée maximale de vie 3 ans ; cas particulier pour cachet d'horodatage borné par la durée cryptographique et le certificat AC émettrice (errata 2016)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4",
+      "code": "RGS-A4",
+      "title": "Annexe A4 - Profils de Certificats / LCR / OCSP et algorithmes cryptographiques",
+      "source": "RGS_v-2-0_A4.pdf",
+      "description": "Spécifications techniques X.509 sur le format des certificats, LCR et OCSP, et les algorithmes cryptographiques utilisables. Applicable principalement aux développeurs d'IGC.",
+      "subsections": [
+        {
+          "id": "a4-1",
+          "title": "Profils des certificats",
+          "items": [
+            {
+              "id": "a4-1-1",
+              "ref": "§II.1",
+              "title": "Conformer le format des certificats d'AC au profil X.509",
+              "description": "Champs de base et extensions (basicConstraints, keyUsage, etc.) conformes aux exigences de l'annexe."
+            },
+            {
+              "id": "a4-1-2",
+              "ref": "§II.2",
+              "title": "Conformer le format des certificats porteurs",
+              "description": "Champs et extensions des certificats de personnes (authentification, signature, chiffrement)."
+            },
+            {
+              "id": "a4-1-3",
+              "ref": "§II.3",
+              "title": "Conformer le format des certificats de machines",
+              "description": "Champs et extensions des certificats d'authentification serveur et de cachet."
+            }
+          ]
+        },
+        {
+          "id": "a4-2",
+          "title": "Profils LCR et OCSP",
+          "items": [
+            {
+              "id": "a4-2-1",
+              "ref": "§III",
+              "title": "Conformer le format des LCR au profil défini",
+              "description": "Champs de base et extensions des Listes de Certificats Révoqués."
+            },
+            {
+              "id": "a4-2-2",
+              "ref": "§IV",
+              "title": "Conformer les réponses OCSP au profil défini",
+              "description": "Format des réponses du service de vérification en ligne de la révocation."
+            }
+          ]
+        },
+        {
+          "id": "a4-3",
+          "title": "Algorithmes cryptographiques",
+          "items": [
+            {
+              "id": "a4-3-1",
+              "ref": "§V",
+              "title": "Utiliser des algorithmes cryptographiques conformes",
+              "description": "Algorithmes de signature, hachage et tailles de clés conformes aux annexes B1 et B2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a5",
+      "code": "RGS-A5",
+      "title": "Annexe A5 - Politique d'horodatage type",
+      "source": "RGS_v-2-0_A5.pdf",
+      "description": "Politique applicable aux prestataires de services d'horodatage électronique (PSHE). Niveau de sécurité unique. Applicable si l'entreprise utilise ou opère un service d'horodatage qualifié.",
+      "subsections": [
+        {
+          "id": "a5-1",
+          "title": "Politique et déclaration des pratiques",
+          "items": [
+            {
+              "id": "a5-1-1",
+              "ref": "§III-IV",
+              "title": "Rédiger une politique d'horodatage et une DPH",
+              "description": "Définir la politique d'horodatage (PH) et la déclaration des pratiques (DPH) de l'autorité d'horodatage."
+            },
+            {
+              "id": "a5-1-2",
+              "ref": "§V",
+              "title": "Publier les conditions générales d'utilisation du service",
+              "description": "Définir les obligations de l'abonné et de l'utilisateur, et les limites de service."
+            }
+          ]
+        },
+        {
+          "id": "a5-2",
+          "title": "Obligations et exigences opérationnelles",
+          "items": [
+            {
+              "id": "a5-2-1",
+              "ref": "§VI.1.1",
+              "title": "Définir les obligations de l'Autorité d'horodatage",
+              "description": "Engagements de disponibilité, fiabilité et conformité du service délivré."
+            },
+            {
+              "id": "a5-2-2",
+              "ref": "§VI.2.1",
+              "title": "Gérer les requêtes de contremarques de temps",
+              "description": "Traitement des requêtes, format des réponses, traçabilité des opérations."
+            },
+            {
+              "id": "a5-2-3",
+              "ref": "§VI.2.2",
+              "title": "Tenir des fichiers d'audit",
+              "description": "Journalisation des événements liés au service d'horodatage avec protection des journaux."
+            },
+            {
+              "id": "a5-2-4",
+              "ref": "§VI.2.4",
+              "title": "Synchroniser l'horloge avec une source de temps de référence",
+              "description": "Synchronisation avec une source fiable (UTC) et surveillance des dérives."
+            },
+            {
+              "id": "a5-2-5",
+              "ref": "§VI.2.6",
+              "title": "Définir une procédure en cas de compromission de l'AH",
+              "description": "Plan de réaction (révocation, communication, reprise) en cas de compromission de la clé de l'unité d'horodatage."
+            },
+            {
+              "id": "a5-2-6",
+              "ref": "§VI.2.7",
+              "title": "Préparer la fin d'activité du service d'horodatage",
+              "description": "Procédure de cessation, transfert ou destruction des éléments du service."
+            }
+          ]
+        },
+        {
+          "id": "a5-3",
+          "title": "Exigences physiques, procédurales et organisationnelles",
+          "items": [
+            {
+              "id": "a5-3-1",
+              "ref": "§VI.3.1",
+              "title": "Mettre en place des mesures de sécurité physique et environnementale",
+              "description": "Contrôle d'accès, alimentation, protection contre les sinistres, sauvegardes."
+            },
+            {
+              "id": "a5-3-2",
+              "ref": "§VI.3.2",
+              "title": "Définir des procédures de sécurité (rôles, séparation)",
+              "description": "Rôles de confiance, séparation des attributions, contrôles multi-personnes."
+            },
+            {
+              "id": "a5-3-3",
+              "ref": "§VI.3.3",
+              "title": "Mettre en place des mesures organisationnelles",
+              "description": "Compétences du personnel, formation, vérification d'antécédents, sanctions."
+            }
+          ]
+        },
+        {
+          "id": "a5-4",
+          "title": "Exigences de sécurité techniques",
+          "items": [
+            {
+              "id": "a5-4-1",
+              "ref": "§VI.4.1",
+              "title": "Assurer l'exactitude temporelle",
+              "description": "Garantir la précision de la datation conforme aux exigences (annexe 5)."
+            },
+            {
+              "id": "a5-4-2",
+              "ref": "§VI.4.2-VI.4.4",
+              "title": "Générer et protéger les clés des unités d'horodatage",
+              "description": "Génération, certification et protection des clés privées des UH dans un module qualifié."
+            },
+            {
+              "id": "a5-4-3",
+              "ref": "§VI.4.7",
+              "title": "Utiliser des algorithmes cryptographiques obligatoires",
+              "description": "Conformité aux algorithmes spécifiés (renvoi vers les annexes B)."
+            },
+            {
+              "id": "a5-4-4",
+              "ref": "§IX.2",
+              "title": "Utiliser un module d'horodatage qualifié",
+              "description": "Le module d'horodatage doit faire l'objet d'une qualification."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "code": "RGS-B2",
+      "title": "Annexe B2 - Gestion des clés cryptographiques",
+      "source": "RGS_v-2-0_B2.pdf",
+      "description": "Règles applicables à la gestion des clés utilisées dans les mécanismes cryptographiques (cycle de vie : génération, affectation, enrôlement, utilisation, renouvellement, recouvrement).",
+      "subsections": [
+        {
+          "id": "b2-1",
+          "title": "Architecture et impact des clés",
+          "items": [
+            {
+              "id": "b2-1-1",
+              "ref": "RègleImpact-1",
+              "title": "Évaluer l'impact de chaque clé dans le système",
+              "description": "Analyser l'impact opérationnel et de sécurité de chaque clé dans l'architecture de gestion de clés."
+            },
+            {
+              "id": "b2-1-2",
+              "ref": "RègleDurée-1",
+              "title": "Prendre en compte la durée d'utilisation dans l'étude d'impact",
+              "description": "L'étude d'impact d'une clé doit prendre en compte sa durée d'utilisation."
+            },
+            {
+              "id": "b2-1-3",
+              "ref": "RègleImpactSystémique-1",
+              "title": "Prévoir les procédures de récupération suite à compromission systémique",
+              "description": "Procédures de récupération en cas de compromission affectant plusieurs clés/composants."
+            }
+          ]
+        },
+        {
+          "id": "b2-2",
+          "title": "Génération des clés",
+          "items": [
+            {
+              "id": "b2-2-1",
+              "ref": "RègleAléaLocal-1",
+              "title": "Utiliser un générateur d'aléa qualifié pour la génération locale",
+              "description": "La génération locale d'une clé aléatoire doit faire appel à un générateur d'aléa conforme aux exigences cryptographiques."
+            },
+            {
+              "id": "b2-2-2",
+              "ref": "RègleDifférentiation-1",
+              "title": "Utiliser une fonction de différenciation conforme",
+              "description": "La différenciation locale d'une clé doit faire appel à un mécanisme cryptographique conforme."
+            },
+            {
+              "id": "b2-2-3",
+              "ref": "RègleAléaCentral-1",
+              "title": "Utiliser un générateur d'aléa qualifié pour la génération centralisée",
+              "description": "La génération centralisée doit reposer sur un générateur d'aléa fiable."
+            },
+            {
+              "id": "b2-2-4",
+              "ref": "RègleGénérationCentralisée-1",
+              "title": "Sécuriser la génération centralisée de clés",
+              "description": "Exigences sur la génération centralisée d'une clé cryptographique aléatoire."
+            },
+            {
+              "id": "b2-2-5",
+              "ref": "RègleDérivation-1",
+              "title": "Protéger la clé maître d'un mécanisme de dérivation",
+              "description": "La clé maître d'un mécanisme de dérivation de clé doit être exploitée dans un environnement de confiance."
+            },
+            {
+              "id": "b2-2-6",
+              "ref": "RègleDérivationSignature-1",
+              "title": "Ne pas dériver les clés de signature",
+              "description": "La génération d'une clé de signature ne doit pas faire intervenir un mécanisme de dérivation."
+            }
+          ]
+        },
+        {
+          "id": "b2-3",
+          "title": "Affectation et usage des clés",
+          "items": [
+            {
+              "id": "b2-3-1",
+              "ref": "RègleUsage-1",
+              "title": "Garantir l'unicité de l'usage d'une clé",
+              "description": "L'usage d'une clé doit être unique (signature ≠ chiffrement, etc.)."
+            },
+            {
+              "id": "b2-3-2",
+              "ref": "RègleAffectation-1",
+              "title": "Sécuriser les mécanismes d'affectation des clés",
+              "description": "Les mécanismes cryptographiques utilisés lors de l'affectation d'une clé doivent être conformes."
+            }
+          ]
+        },
+        {
+          "id": "b2-4",
+          "title": "Enrôlement et acheminement",
+          "items": [
+            {
+              "id": "b2-4-1",
+              "ref": "RègleEnrôlementPrivatif-1",
+              "title": "Sécuriser le premier enrôlement de l'utilisateur",
+              "description": "Lors du premier enrôlement, l'utilisateur final doit bénéficier de mesures de sécurité spécifiques."
+            },
+            {
+              "id": "b2-4-2",
+              "ref": "RègleEnrôlementIGC-1",
+              "title": "Sécuriser le premier enrôlement dans une IGC",
+              "description": "Procédures d'enrôlement initial dans un système avec tiers de confiance."
+            },
+            {
+              "id": "b2-4-3",
+              "ref": "RègleAcheminemementCléCentral-1",
+              "title": "Sécuriser l'acheminement d'une clé générée centralement",
+              "description": "L'acheminement jusqu'à l'utilisateur final d'une clé cryptographique générée centralement doit être protégé."
+            },
+            {
+              "id": "b2-4-4",
+              "ref": "RègleInjectionCléLocale-1",
+              "title": "Sécuriser l'injection des clés générées localement",
+              "description": "L'injection d'une clé cryptographique générée localement doit bénéficier de mesures de protection."
+            },
+            {
+              "id": "b2-4-5",
+              "ref": "RègleInjectionCléCentral-1",
+              "title": "Sécuriser l'injection des clés acheminées",
+              "description": "L'injection dans l'environnement de confiance de l'utilisateur d'une clé acheminée doit être protégée."
+            }
+          ]
+        },
+        {
+          "id": "b2-5",
+          "title": "Utilisation des clés",
+          "items": [
+            {
+              "id": "b2-5-1",
+              "ref": "RègleEnvironnementConfiance-1",
+              "title": "Utiliser les clés dans un environnement de confiance",
+              "description": "L'utilisation d'une clé cryptographique dans un système applicatif doit se faire dans un environnement de confiance."
+            },
+            {
+              "id": "b2-5-2",
+              "ref": "RègleVérificationAuthenticité-1",
+              "title": "Vérifier l'authenticité d'une clé avant utilisation",
+              "description": "Avant toute utilisation d'une clé dans un système applicatif, son authenticité doit être vérifiée."
+            },
+            {
+              "id": "b2-5-3",
+              "ref": "RègleVérificationUtilisabilité-1",
+              "title": "Vérifier l'utilisabilité d'une clé avant utilisation",
+              "description": "Avant utilisation, vérifier que la clé n'est ni révoquée, ni expirée, ni inutilisable."
+            }
+          ]
+        },
+        {
+          "id": "b2-6",
+          "title": "Fin de vie, renouvellement, recouvrement",
+          "items": [
+            {
+              "id": "b2-6-1",
+              "ref": "RègleFinUtilisation-1",
+              "title": "Prévoir la fin de vie des clés",
+              "description": "Une architecture de gestion de clés doit prévoir la fin de vie de l'ensemble des clés."
+            },
+            {
+              "id": "b2-6-2",
+              "ref": "RègleEffacement-1",
+              "title": "Effacer les clés dont la durée d'utilisation est dépassée",
+              "description": "Une clé périmée doit être effacée des environnements la stockant."
+            },
+            {
+              "id": "b2-6-3",
+              "ref": "RègleRenouvellement-1",
+              "title": "Prévoir le renouvellement des clés",
+              "description": "Une architecture de gestion de clés doit prévoir le renouvellement de l'ensemble des clés."
+            },
+            {
+              "id": "b2-6-4",
+              "ref": "RègleRecouvrement-1",
+              "title": "Sécuriser les fonctions de recouvrement",
+              "description": "Une architecture prévoyant le recouvrement doit l'encadrer (autorisations, traçabilité, intégrité)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "code": "RGS-B3",
+      "title": "Annexe B3 - Mécanismes d'authentification",
+      "source": "RGS_v-2-0_B3.pdf",
+      "description": "Règles et recommandations applicables aux mécanismes d'authentification : machines, personnes vis-à-vis d'une machine, authentification de bout-en-bout.",
+      "subsections": [
+        {
+          "id": "b3-1",
+          "title": "Authentification de machines",
+          "items": [
+            {
+              "id": "b3-1-1",
+              "ref": "RègleProtocole",
+              "title": "Utiliser un protocole d'authentification reconnu entre machines",
+              "description": "L'authentification entre deux machines doit faire intervenir un protocole d'authentification éprouvé."
+            },
+            {
+              "id": "b3-1-2",
+              "ref": "RègleGestionClés",
+              "title": "Mettre en oeuvre une gestion de clés conforme (B2)",
+              "description": "L'authentification entre machines doit s'appuyer sur une gestion de clés conforme à l'annexe B2."
+            },
+            {
+              "id": "b3-1-3",
+              "ref": "RègleTiersDeConfiance-1",
+              "title": "Encadrer l'usage d'un tiers de confiance",
+              "description": "Si un tiers de confiance est utilisé directement, il doit être authentifié."
+            },
+            {
+              "id": "b3-1-4",
+              "ref": "RègleTiersDeConfiance-2",
+              "title": "Vérifier l'autorisation du tiers de confiance",
+              "description": "Le tiers de confiance utilisé directement doit être autorisé à fournir le service d'authentification."
+            },
+            {
+              "id": "b3-1-5",
+              "ref": "RègleEffacement",
+              "title": "Effacer les éléments secrets à la déconnexion",
+              "description": "À la déconnexion d'une session authentifiée, les éléments secrets temporaires doivent être effacés."
+            },
+            {
+              "id": "b3-1-6",
+              "ref": "RègleAudit",
+              "title": "Auditer les erreurs durant une session authentifiée",
+              "description": "Toute erreur survenant au cours d'une session authentifiée doit générer une trace d'audit."
+            }
+          ]
+        },
+        {
+          "id": "b3-2",
+          "title": "Authentification de personnes",
+          "items": [
+            {
+              "id": "b3-2-1",
+              "ref": "RègleAuthentification",
+              "title": "Authentifier les utilisateurs auprès d'un SI distant",
+              "description": "L'authentification d'un utilisateur auprès d'un SI distant doit faire appel à un mécanisme conforme."
+            },
+            {
+              "id": "b3-2-2",
+              "ref": "RègleDéverrouillage",
+              "title": "Sécuriser l'environnement de confiance local",
+              "description": "L'environnement de confiance local intervenant dans l'authentification doit être protégé par un mécanisme de déverrouillage."
+            },
+            {
+              "id": "b3-2-3",
+              "ref": "RègleDéverrouillagePersonnel",
+              "title": "Activer l'environnement de confiance avec un secret personnel",
+              "description": "L'activation de l'environnement de confiance local doit reposer sur un élément personnel (PIN, mot de passe, biométrie)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "code": "RGS-C",
+      "title": "Annexe C - Prestataires d'audit de la sécurité des SI (PASSI)",
+      "source": "RGS_v-2-0_C.pdf",
+      "description": "Référentiel d'exigences applicables aux prestataires d'audit SSI (PASSI). Pertinent pour une entreprise privée si elle souhaite se qualifier PASSI ou si elle commandite des audits selon ce référentiel.",
+      "subsections": [
+        {
+          "id": "c-1",
+          "title": "Activités d'audit visées",
+          "items": [
+            {
+              "id": "c-1-1",
+              "ref": "§II.1",
+              "title": "Maîtriser l'audit d'architecture",
+              "description": "Compétence pour auditer l'architecture d'un système d'information."
+            },
+            {
+              "id": "c-1-2",
+              "ref": "§II.2",
+              "title": "Maîtriser l'audit de configuration",
+              "description": "Compétence pour auditer les configurations des équipements."
+            },
+            {
+              "id": "c-1-3",
+              "ref": "§II.3",
+              "title": "Maîtriser l'audit de code source",
+              "description": "Compétence pour auditer du code source applicatif."
+            },
+            {
+              "id": "c-1-4",
+              "ref": "§II.4",
+              "title": "Maîtriser les tests d'intrusion",
+              "description": "Compétence pour réaliser des tests d'intrusion."
+            },
+            {
+              "id": "c-1-5",
+              "ref": "§II.5",
+              "title": "Maîtriser l'audit organisationnel et physique",
+              "description": "Compétence pour auditer la gouvernance, les processus et la sécurité physique."
+            }
+          ]
+        },
+        {
+          "id": "c-2",
+          "title": "Exigences générales du prestataire d'audit",
+          "items": [
+            {
+              "id": "c-2-1",
+              "ref": "§IV.1.a-l",
+              "title": "Respecter les exigences générales du prestataire",
+              "description": "Statut juridique, transparence des informations, impartialité, langue française, loyauté."
+            },
+            {
+              "id": "c-2-2",
+              "ref": "§IV.2.a",
+              "title": "Disposer d'une charte d'éthique",
+              "description": "La charte doit couvrir loyauté, discrétion, impartialité, indépendance et signalement d'illicéité."
+            },
+            {
+              "id": "c-2-3",
+              "ref": "§IV.2.b",
+              "title": "Faire signer la charte d'éthique aux auditeurs",
+              "description": "L'ensemble des auditeurs doivent signer la charte d'éthique avant tout audit."
+            },
+            {
+              "id": "c-2-4",
+              "ref": "§IV.3.a-b",
+              "title": "Disposer de ressources suffisantes et compétentes",
+              "description": "Effectif suffisant et adéquation des compétences des auditeurs pour chaque audit."
+            },
+            {
+              "id": "c-2-5",
+              "ref": "§IV.3.c-d",
+              "title": "Maintenir les compétences et vérifier les antécédents",
+              "description": "Processus de formation continue et de veille ; vérification des CV et casier judiciaire à l'embauche."
+            },
+            {
+              "id": "c-2-6",
+              "ref": "§IV.3.e",
+              "title": "Mettre en place un processus disciplinaire",
+              "description": "Processus disciplinaire pour les salariés en infraction (sécurité ou charte d'éthique)."
+            },
+            {
+              "id": "c-2-7",
+              "ref": "§IV.4",
+              "title": "Protéger les informations sensibles relatives aux audits",
+              "description": "Protection au minimum au niveau Diffusion Restreinte ; application du Guide d'hygiène informatique ANSSI."
+            }
+          ]
+        },
+        {
+          "id": "c-3",
+          "title": "Exigences relatives aux auditeurs",
+          "items": [
+            {
+              "id": "c-3-1",
+              "ref": "§V.1",
+              "title": "Disposer des aptitudes générales (ISO 19011)",
+              "description": "Qualités personnelles, maîtrise réglementaire, qualités rédactionnelles, veille."
+            },
+            {
+              "id": "c-3-2",
+              "ref": "§V.3",
+              "title": "Maîtriser la méthodologie d'audit ISO 19011",
+              "description": "L'auditeur doit maîtriser les bonnes pratiques ISO 19011 et être compétent dans au moins une activité d'audit."
+            },
+            {
+              "id": "c-3-3",
+              "ref": "§V.4",
+              "title": "Encadrer contractuellement les auditeurs",
+              "description": "Contrat de travail avec le prestataire, signature de la charte, acceptation de l'évaluation personnelle."
+            }
+          ]
+        },
+        {
+          "id": "c-4",
+          "title": "Déroulement d'un audit",
+          "items": [
+            {
+              "id": "c-4-1",
+              "ref": "§VI.1",
+              "title": "Établir une convention d'audit complète",
+              "description": "Convention décrivant périmètre, rôles, autorisations, dispositions logistiques, éthique, non-divulgation, livrables, propriété intellectuelle."
+            },
+            {
+              "id": "c-4-2",
+              "ref": "§VI.2.a-c",
+              "title": "Nommer un responsable d'équipe et préparer l'audit",
+              "description": "Désignation du responsable, constitution de l'équipe, contact préalable avec l'audité."
+            },
+            {
+              "id": "c-4-3",
+              "ref": "§VI.2.d",
+              "title": "S'assurer de l'accord des représentants légaux",
+              "description": "Vérifier que les représentants légaux des entités impactées ont été avertis et ont donné leur accord."
+            },
+            {
+              "id": "c-4-4",
+              "ref": "§VI.2.e-f",
+              "title": "Élaborer un plan d'audit formalisé",
+              "description": "Plan couvrant objectifs, champs, critères, périmètre, dates/lieux, équipe, confidentialité."
+            },
+            {
+              "id": "c-4-5",
+              "ref": "§VI.2.h",
+              "title": "Tenir une réunion formelle de lancement",
+              "description": "L'audit ne doit débuter qu'après une réunion formelle confirmant l'accord sur les modalités."
+            },
+            {
+              "id": "c-4-6",
+              "ref": "§VI.2.i",
+              "title": "Sensibiliser le client à la préservation des données",
+              "description": "Le prestataire doit sensibiliser le client à la sauvegarde des données et systèmes avant l'audit."
+            },
+            {
+              "id": "c-4-7",
+              "ref": "§VI.3-VI.6",
+              "title": "Conduire l'audit selon les exigences spécifiques par activité",
+              "description": "Exigences spécifiques pour audit d'architecture, configuration, code source, tests d'intrusion, organisationnel."
+            },
+            {
+              "id": "c-4-8",
+              "ref": "§VI.7-VI.8",
+              "title": "Rédiger un rapport d'audit et conclure formellement",
+              "description": "Rapport structuré avec recommandations adaptées aux publics, restitution formelle et destruction/conservation des données."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "crypto",
+      "code": "RGS-B1",
+      "title": "Guide des mécanismes cryptographiques (annexe B1)",
+      "source": "anssi-guide-mecanismes_crypto-2.04.pdf",
+      "description": "Règles et recommandations sur le choix et le dimensionnement des mécanismes cryptographiques (annexe B1 du RGS). Applicable au développement et à l'intégration de mécanismes cryptographiques.",
+      "subsections": [
+        {
+          "id": "crypto-1",
+          "title": "Cryptographie symétrique",
+          "items": [
+            {
+              "id": "crypto-1-1",
+              "ref": "RègleCléSym-1",
+              "title": "Respecter la taille minimale des clés symétriques",
+              "description": "Les clés symétriques doivent avoir une taille minimale conforme au niveau de sécurité requis (128 bits minimum)."
+            },
+            {
+              "id": "crypto-1-2",
+              "ref": "RègleBlocSym-1",
+              "title": "Respecter la taille minimale des blocs",
+              "description": "Les algorithmes de chiffrement par bloc doivent utiliser des blocs d'une taille minimale conforme."
+            },
+            {
+              "id": "crypto-1-3",
+              "ref": "RègleAlgoBloc-1 / -2",
+              "title": "Utiliser des algorithmes de chiffrement par bloc reconnus",
+              "description": "Utiliser des algorithmes de chiffrement par bloc évalués (AES recommandé) ; éviter les algorithmes non éprouvés."
+            },
+            {
+              "id": "crypto-1-4",
+              "ref": "RègleModeChiff",
+              "title": "Utiliser un mode opératoire de chiffrement sûr",
+              "description": "Les modes opératoires de chiffrement doivent garantir la sécurité (CBC, CTR, GCM avec précautions)."
+            },
+            {
+              "id": "crypto-1-5",
+              "ref": "RègleChiffFlot-1 / -2",
+              "title": "Encadrer l'usage du chiffrement par flot",
+              "description": "Les algorithmes de chiffrement par flot doivent respecter les exigences de sécurité."
+            },
+            {
+              "id": "crypto-1-6",
+              "ref": "RègleIntegSym",
+              "title": "Garantir l'intégrité avec un mécanisme symétrique reconnu",
+              "description": "L'authentification/intégrité de messages doit s'appuyer sur un mécanisme reconnu (HMAC-SHA-2, CMAC)."
+            }
+          ]
+        },
+        {
+          "id": "crypto-2",
+          "title": "Fonctions de hachage",
+          "items": [
+            {
+              "id": "crypto-2-1",
+              "ref": "RègleHash-1",
+              "title": "Utiliser une fonction de hachage de taille suffisante",
+              "description": "La fonction de hachage doit produire une empreinte d'au moins 256 bits."
+            },
+            {
+              "id": "crypto-2-2",
+              "ref": "RègleHash-2",
+              "title": "Utiliser une fonction de hachage sans faiblesse connue",
+              "description": "Utiliser SHA-256, SHA-384, SHA-512 ou SHA-3 ; éviter SHA-1 et MD5."
+            }
+          ]
+        },
+        {
+          "id": "crypto-3",
+          "title": "Cryptographie asymétrique",
+          "items": [
+            {
+              "id": "crypto-3-1",
+              "ref": "RègleFactorisation-1 à -4",
+              "title": "Respecter les exigences sur les modules de factorisation (RSA)",
+              "description": "Tailles minimales de modules RSA conformes (au moins 2048 bits, 3072 bits recommandé long terme)."
+            },
+            {
+              "id": "crypto-3-2",
+              "ref": "RègleLogp",
+              "title": "Respecter les exigences sur le logarithme discret dans GF(p)",
+              "description": "Tailles de paramètres conformes pour les schémas reposant sur le logarithme discret modulaire."
+            },
+            {
+              "id": "crypto-3-3",
+              "ref": "RègleECp",
+              "title": "Respecter les exigences sur les courbes elliptiques sur GF(p)",
+              "description": "Tailles et choix de courbes conformes (256 bits minimum, courbes recommandées)."
+            },
+            {
+              "id": "crypto-3-4",
+              "ref": "RègleEC2",
+              "title": "Respecter les exigences sur les courbes elliptiques sur GF(2^n)",
+              "description": "Tailles et choix de courbes binaires conformes."
+            },
+            {
+              "id": "crypto-3-5",
+              "ref": "RèglePQNonRégression",
+              "title": "Maintenir une non-régression face au quantique",
+              "description": "Les mécanismes post-quantiques utilisés ne doivent pas dégrader la sécurité par rapport aux mécanismes classiques (cryptosystème hybride recommandé)."
+            }
+          ]
+        },
+        {
+          "id": "crypto-4",
+          "title": "Génération d'aléa",
+          "items": [
+            {
+              "id": "crypto-4-1",
+              "ref": "RègleArchiGDA-3",
+              "title": "Définir une architecture de générateur d'aléa conforme",
+              "description": "Architecture incluant générateur physique et retraitement algorithmique."
+            },
+            {
+              "id": "crypto-4-2",
+              "ref": "RègleArchiGDA-4",
+              "title": "Sécuriser la mémoire non volatile du générateur d'aléa",
+              "description": "Précautions sur l'utilisation d'une mémoire non volatile dans la génération d'aléa."
+            },
+            {
+              "id": "crypto-4-3",
+              "ref": "RègleArchiGVA-2",
+              "title": "Évaluer le générateur véritablement aléatoire",
+              "description": "Le générateur physique d'aléa doit être évalué et caractérisé."
+            }
+          ]
+        },
+        {
+          "id": "crypto-5",
+          "title": "Gestion de clés (rappels)",
+          "items": [
+            {
+              "id": "crypto-5-1",
+              "ref": "RègleGestSym-3",
+              "title": "Respecter les règles de gestion des clés symétriques",
+              "description": "Gestion des clés symétriques conforme aux exigences de l'annexe B2."
+            },
+            {
+              "id": "crypto-5-2",
+              "ref": "RègleGestAsym-2",
+              "title": "Respecter les règles de gestion des bi-clés asymétriques",
+              "description": "Gestion des clés asymétriques conforme aux exigences de l'annexe B2."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

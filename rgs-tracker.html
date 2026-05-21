@@ -1,0 +1,1656 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RGS Tracker — Suivi de conformité au Référentiel Général de Sécurité v2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   RGS Tracker – Single-file HTML/CSS/JS application
+   Suivi de conformité au Référentiel Général de Sécurité v2.0 (ANSSI)
+   ========================================================================= */
+
+:root {
+  --bg: #f4f7fa;
+  --bg-panel: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-elev: #ffffff;
+  --bg-hover: #f1f5f9;
+  --bg-active: #ecfeff;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+  --primary: #0d9488;
+  --primary-50: #f0fdfa;
+  --primary-100: #ccfbf1;
+  --primary-600: #0d9488;
+  --primary-700: #0f766e;
+
+  --teal: #14b8a6;
+  --green: #16a34a;
+  --green-50: #f0fdf4;
+  --amber: #d97706;
+  --amber-50: #fffbeb;
+  --red: #dc2626;
+  --red-50: #fef2f2;
+  --slate: #64748b;
+  --slate-50: #f8fafc;
+  --indigo: #6366f1;
+  --indigo-50: #eef2ff;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(15,23,42,0.05);
+  --shadow: 0 1px 3px rgba(15,23,42,0.07), 0 1px 2px rgba(15,23,42,0.04);
+  --shadow-lg: 0 10px 24px -8px rgba(15,23,42,0.15), 0 4px 8px rgba(15,23,42,0.05);
+
+  --sidebar-w: 248px;
+  --topbar-h: 64px;
+
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; font-size: 14px; }
+a { color: var(--primary-700); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ===== Layout ===== */
+.app { display: grid; grid-template-columns: var(--sidebar-w) 1fr; min-height: 100vh; }
+
+.sidebar {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  padding: 18px 14px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 18px 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.brand-logo {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--primary-600), var(--teal));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: -0.5px;
+}
+.brand-name { font-weight: 700; font-size: 15px; color: var(--text); letter-spacing: -0.3px; }
+.brand-sub { font-size: 11px; color: var(--text-muted); }
+
+.nav-section { margin-top: 14px; }
+.nav-label { padding: 4px 10px; font-size: 10.5px; font-weight: 600; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.7px; }
+.nav-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 9px 11px;
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  transition: background .12s, color .12s;
+  font-size: 13.5px;
+}
+.nav-item:hover { background: var(--bg-hover); color: var(--text); }
+.nav-item.active {
+  background: var(--primary-50);
+  color: var(--primary-700);
+  font-weight: 600;
+}
+.nav-item.active svg { color: var(--primary-700); }
+.nav-item svg { width: 18px; height: 18px; stroke-width: 2; color: var(--text-muted); flex-shrink: 0; }
+.nav-item .count {
+  margin-left: auto;
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.nav-item.active .count { background: white; color: var(--primary-700); }
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-faint);
+  padding: 10px 10px 4px;
+}
+
+/* ===== Topbar ===== */
+.main { display: flex; flex-direction: column; min-width: 0; }
+.topbar {
+  height: var(--topbar-h);
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 28px;
+  position: sticky; top: 0; z-index: 40;
+}
+.breadcrumb { display: flex; align-items: center; gap: 6px; color: var(--text-muted); font-size: 13px; font-weight: 500; }
+.breadcrumb .sep { color: var(--text-faint); }
+.breadcrumb .current { color: var(--text); font-weight: 600; }
+
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-panel);
+  color: var(--text);
+  font-weight: 500;
+  font-size: 13px;
+  transition: background .12s, border .12s, transform .04s;
+}
+.btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+.btn:active { transform: translateY(1px); }
+.btn svg { width: 15px; height: 15px; }
+.btn-primary { background: var(--primary-600); color: white; border-color: var(--primary-600); }
+.btn-primary:hover { background: var(--primary-700); border-color: var(--primary-700); }
+.btn-ghost { border-color: transparent; background: transparent; color: var(--text-muted); }
+.btn-ghost:hover { background: var(--bg-hover); color: var(--text); }
+.btn-danger { background: white; color: var(--red); border-color: #fecaca; }
+.btn-danger:hover { background: var(--red-50); border-color: var(--red); }
+
+/* ===== Main view ===== */
+.view { padding: 26px 28px; max-width: 1500px; margin: 0 auto; width: 100%; }
+.view-header { display: flex; align-items: end; justify-content: space-between; margin-bottom: 22px; gap: 18px; flex-wrap: wrap; }
+.view-title { font-size: 22px; font-weight: 700; letter-spacing: -0.4px; margin: 0 0 4px; }
+.view-subtitle { color: var(--text-muted); margin: 0; font-size: 13.5px; }
+
+/* ===== KPI cards ===== */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.kpi {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 4px;
+  position: relative;
+  transition: border .12s, transform .12s;
+}
+.kpi:hover { border-color: var(--border-strong); }
+.kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 500; letter-spacing: 0.1px; }
+.kpi-value { font-size: 28px; font-weight: 700; letter-spacing: -0.8px; color: var(--text); }
+.kpi-delta { font-size: 11.5px; color: var(--text-muted); }
+.kpi-icon {
+  position: absolute; top: 14px; right: 14px;
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.kpi-icon svg { width: 18px; height: 18px; }
+.kpi.kpi-total .kpi-icon { background: var(--primary-50); color: var(--primary-700); }
+.kpi.kpi-ok .kpi-icon { background: var(--green-50); color: var(--green); }
+.kpi.kpi-progress .kpi-icon { background: var(--amber-50); color: var(--amber); }
+.kpi.kpi-todo .kpi-icon { background: var(--red-50); color: var(--red); }
+.kpi.kpi-na .kpi-icon { background: var(--indigo-50); color: var(--indigo); }
+.kpi-bar {
+  margin-top: 10px;
+  height: 6px;
+  background: var(--bg-hover);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+.kpi-bar span { display: block; height: 100%; }
+.kpi-bar .seg-ok { background: var(--green); }
+.kpi-bar .seg-progress { background: var(--amber); }
+.kpi-bar .seg-todo { background: var(--red); }
+.kpi-bar .seg-na { background: var(--indigo); }
+
+/* ===== Card / Panel ===== */
+.card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+.card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
+.card-title { font-size: 14.5px; font-weight: 700; margin: 0; letter-spacing: -0.2px; }
+.card-subtitle { font-size: 12px; color: var(--text-muted); margin: 0; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 1100px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}
+
+/* ===== Charts ===== */
+.chart-wrap { display: flex; align-items: center; gap: 22px; }
+.donut { width: 160px; height: 160px; flex-shrink: 0; }
+.donut-legend { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+.legend-row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+.legend-name { flex: 1; color: var(--text); }
+.legend-value { color: var(--text-muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bars { display: flex; flex-direction: column; gap: 9px; }
+.bar-row { display: grid; grid-template-columns: 130px 1fr 80px; gap: 10px; align-items: center; font-size: 12.5px; }
+.bar-row .bar-label { color: var(--text); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { height: 14px; background: var(--bg-hover); border-radius: 4px; overflow: hidden; display: flex; }
+.bar-track span { display: block; height: 100%; }
+.bar-stat { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: 12px; text-align: right; }
+
+/* ===== Status badges ===== */
+.status {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.status::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status.s-todo { color: var(--slate); background: var(--slate-50); border-color: #e2e8f0; }
+.status.s-progress { color: var(--amber); background: var(--amber-50); border-color: #fde68a; }
+.status.s-ok { color: var(--green); background: var(--green-50); border-color: #bbf7d0; }
+.status.s-na { color: var(--indigo); background: var(--indigo-50); border-color: #c7d2fe; }
+
+/* ===== Tables ===== */
+.table-wrap { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+.tbl thead th {
+  text-align: left;
+  background: var(--slate-50);
+  color: var(--text-muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.tbl tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.tbl tbody tr:last-child td { border-bottom: none; }
+.tbl tbody tr { transition: background .1s; cursor: pointer; }
+.tbl tbody tr:hover { background: var(--bg-hover); }
+.tbl .ref { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+.tbl .item-title { font-weight: 600; color: var(--text); }
+.tbl .item-desc { color: var(--text-muted); font-size: 12px; margin-top: 3px; }
+
+/* ===== Filters ===== */
+.filters { background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.search-input {
+  flex: 1; min-width: 220px;
+  display: flex; align-items: center; gap: 6px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+.search-input input { flex: 1; border: none; outline: none; background: transparent; font-size: 13.5px; }
+.search-input svg { width: 16px; height: 16px; color: var(--text-faint); }
+.filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--slate-50);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all .12s;
+  user-select: none;
+}
+.chip:hover { background: var(--bg-hover); color: var(--text); }
+.chip.active { background: var(--primary-600); color: white; border-color: var(--primary-600); }
+
+select.select-input {
+  padding: 6px 10px; border-radius: 8px; border: 1px solid var(--border); background: white; font-size: 13px; color: var(--text);
+  outline: none;
+}
+select.select-input:focus { border-color: var(--primary-600); box-shadow: 0 0 0 3px var(--primary-100); }
+
+/* ===== Section group on requirements page ===== */
+.section-group { margin-bottom: 24px; }
+.section-header {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px 10px 0 0;
+  border-bottom: none;
+}
+.section-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--primary-50);
+  color: var(--primary-700);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+.section-title { font-weight: 700; font-size: 14px; flex: 1; }
+.section-meta { font-size: 12px; color: var(--text-muted); }
+.section-progress {
+  width: 140px; height: 6px; background: var(--bg-hover); border-radius: 999px; overflow: hidden; display: flex;
+}
+.section-progress span { display: block; height: 100%; }
+.section-table-wrap { background: white; border: 1px solid var(--border); border-radius: 0 0 10px 10px; }
+.subsection { padding: 8px 14px; background: var(--slate-50); font-weight: 600; font-size: 12px; color: var(--text-muted); border-bottom: 1px solid var(--border); border-top: 1px solid var(--border); }
+.subsection:first-child { border-top: none; }
+
+/* ===== Modal ===== */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,0.55);
+  display: none;
+  align-items: center; justify-content: center;
+  z-index: 100;
+  padding: 16px;
+  backdrop-filter: blur(2px);
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg-panel);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn .14s ease-out;
+}
+.modal.small { max-width: 460px; }
+@keyframes modalIn { from { transform: translateY(8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: start; justify-content: space-between; gap: 12px;
+}
+.modal-head h3 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+.modal-head p { margin: 4px 0 0; font-size: 12.5px; color: var(--text-muted); }
+.modal-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+.modal-foot {
+  padding: 14px 22px;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 10px; justify-content: flex-end;
+  background: var(--slate-50);
+}
+.modal-close {
+  background: none; border: none; color: var(--text-muted);
+  width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+}
+.modal-close:hover { background: var(--bg-hover); color: var(--text); }
+
+/* ===== Form ===== */
+.field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+.field label { font-size: 12px; font-weight: 600; color: var(--text-muted); letter-spacing: 0.2px; }
+.field input[type=text], .field input[type=date], .field input[type=password], .field select, .field textarea {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13.5px;
+  background: white;
+  color: var(--text);
+  outline: none;
+  transition: border .12s, box-shadow .12s;
+  width: 100%;
+}
+.field textarea { resize: vertical; min-height: 80px; font-family: inherit; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary-600); box-shadow: 0 0 0 3px var(--primary-100); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 600px) { .field-row { grid-template-columns: 1fr; } }
+
+.status-pick { display: flex; gap: 6px; flex-wrap: wrap; }
+.status-pick label {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.status-pick input { display: none; }
+.status-pick label.todo:has(input:checked) { background: var(--slate-50); border-color: var(--slate); color: var(--slate); }
+.status-pick label.progress:has(input:checked) { background: var(--amber-50); border-color: var(--amber); color: var(--amber); }
+.status-pick label.ok:has(input:checked) { background: var(--green-50); border-color: var(--green); color: var(--green); }
+.status-pick label.na:has(input:checked) { background: var(--indigo-50); border-color: var(--indigo); color: var(--indigo); }
+
+/* ===== Item detail header ===== */
+.item-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+.item-meta-ref { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11.5px; color: var(--primary-700); background: var(--primary-50); padding: 3px 8px; border-radius: 5px; font-weight: 600; }
+.item-meta-source { font-size: 11.5px; color: var(--text-muted); }
+.item-meta-section { font-size: 11.5px; color: var(--text-muted); background: var(--slate-50); padding: 3px 9px; border-radius: 999px; }
+
+/* ===== Audit log ===== */
+.timeline { display: flex; flex-direction: column; gap: 0; }
+.tl-item {
+  display: grid; grid-template-columns: 22px 1fr auto; gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tl-item:last-child { border-bottom: none; }
+.tl-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary-600); margin-top: 6px; box-shadow: 0 0 0 4px var(--primary-50); }
+.tl-text { font-size: 13px; }
+.tl-text strong { color: var(--text); }
+.tl-text .change { color: var(--text-muted); font-size: 12.5px; margin-top: 2px; }
+.tl-time { font-size: 11.5px; color: var(--text-faint); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* ===== Empty / Loader ===== */
+.empty { text-align: center; padding: 36px 14px; color: var(--text-muted); }
+.empty svg { width: 40px; height: 40px; opacity: 0.5; margin-bottom: 10px; }
+.empty h4 { margin: 0 0 4px; color: var(--text); font-size: 14px; }
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed; bottom: 22px; right: 22px;
+  background: var(--text);
+  color: white;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  z-index: 200;
+  opacity: 0; transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .18s, transform .18s;
+  max-width: 380px;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+.toast.error { background: var(--red); }
+.toast.success { background: var(--green); }
+
+/* ===== Misc ===== */
+.alert {
+  background: var(--amber-50); border: 1px solid #fde68a;
+  color: #92400e; border-radius: 10px; padding: 12px 14px; font-size: 13px;
+  display: flex; gap: 10px; align-items: start;
+}
+.alert.info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+.alert svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; }
+.help-text { font-size: 11.5px; color: var(--text-muted); margin-top: 4px; }
+
+.hidden { display: none !important; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600;
+  background: var(--slate-50); color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* ===== Print / Export PDF ===== */
+@media print {
+  body { background: white; }
+  .sidebar, .topbar, .filters, .modal-overlay, .toast, .btn { display: none !important; }
+  .app { display: block; }
+  .main { display: block; }
+  .view { padding: 0; max-width: none; }
+  .card, .table-wrap, .section-table-wrap, .section-header { box-shadow: none; border-color: #d1d5db !important; }
+  .kpi { box-shadow: none; border-color: #d1d5db !important; break-inside: avoid; }
+  .section-group { break-inside: avoid-page; page-break-inside: avoid; }
+  .print-only { display: block !important; }
+  @page { margin: 16mm; size: A4; }
+}
+.print-only { display: none; }
+.print-header { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 2px solid var(--primary-600); }
+.print-header h1 { margin: 0; font-size: 24px; color: var(--text); }
+.print-header p { margin: 6px 0 0; color: var(--text-muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo">RGS</div>
+      <div>
+        <div class="brand-name">RGS Tracker</div>
+        <div class="brand-sub">Conformité v2.0</div>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Pilotage</div>
+      <div class="nav-item active" data-view="dashboard">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        Tableau de bord
+      </div>
+      <div class="nav-item" data-view="requirements">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Exigences
+        <span class="count" id="nav-count-req">0</span>
+      </div>
+      <div class="nav-item" data-view="audit">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        Journal d'audit
+        <span class="count" id="nav-count-audit">0</span>
+      </div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Référentiel</div>
+      <div id="section-nav"></div>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Système</div>
+      <div class="nav-item" data-view="settings">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        Paramètres
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      Référentiel : <strong>RGS v2.0</strong><br>
+      Arrêté du 13 juin 2014<br>
+      <span id="footer-stats"></span>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main">
+    <header class="topbar">
+      <div class="breadcrumb">
+        <span>RGS Tracker</span>
+        <span class="sep">/</span>
+        <span class="current" id="bc-current">Tableau de bord</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-ghost" id="btn-export-pdf" title="Exporter le rapport en PDF (impression)">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          Exporter PDF
+        </button>
+        <button class="btn" id="btn-export">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          Exporter
+        </button>
+        <button class="btn" id="btn-import">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M16 12l-4-4m0 0L8 12m4-4v12"/></svg>
+          Importer
+        </button>
+      </div>
+    </header>
+
+    <main id="view-container"></main>
+  </div>
+</div>
+
+<!-- ===================== MODAL: Item detail ===================== -->
+<div class="modal-overlay" id="modal-item">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="m-item-title">Exigence</h3>
+        <p id="m-item-section"></p>
+      </div>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="item-meta">
+        <span class="item-meta-ref" id="m-item-ref">—</span>
+        <span class="item-meta-section" id="m-item-section-tag">—</span>
+        <span class="item-meta-source" id="m-item-source">—</span>
+      </div>
+      <p id="m-item-desc" style="margin:0 0 18px; color:var(--text-muted); font-size: 13.5px; line-height: 1.55;"></p>
+
+      <div class="field">
+        <label>Statut</label>
+        <div class="status-pick" id="m-item-status">
+          <label class="todo"><input type="radio" name="m-status" value="todo"> Non commencé</label>
+          <label class="progress"><input type="radio" name="m-status" value="progress"> En cours</label>
+          <label class="ok"><input type="radio" name="m-status" value="ok"> Conforme</label>
+          <label class="na"><input type="radio" name="m-status" value="na"> Non applicable</label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="m-item-owner">Responsable</label>
+          <input type="text" id="m-item-owner" placeholder="ex. RSSI, DPO, équipe Sécurité…" />
+        </div>
+        <div class="field">
+          <label for="m-item-due">Date cible</label>
+          <input type="date" id="m-item-due" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="m-item-evidence">Preuves (texte, lien, référence document)</label>
+        <textarea id="m-item-evidence" placeholder="ex. Politique PSSI v2.3 – sect. 4.2, lien interne, n° de ticket, capture…"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="m-item-comment">Commentaires</label>
+        <textarea id="m-item-comment" placeholder="Notes, plan d'action, points d'attention…"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal>Annuler</button>
+      <button class="btn btn-primary" id="m-item-save">Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: Export ===================== -->
+<div class="modal-overlay" id="modal-export">
+  <div class="modal small">
+    <div class="modal-head">
+      <div>
+        <h3>Exporter (JSON chiffré)</h3>
+        <p>Choisissez un mot de passe pour chiffrer l'archive.</p>
+      </div>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert info">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div>Chiffrement AES-GCM 256 bits avec dérivation PBKDF2 (250 000 itérations, SHA-256, sel aléatoire 16 octets). Le mot de passe n'est jamais transmis ni stocké.</div>
+        </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label for="exp-pwd">Mot de passe</label>
+        <input type="password" id="exp-pwd" placeholder="Mot de passe robuste" />
+      </div>
+      <div class="field">
+        <label for="exp-pwd2">Confirmer</label>
+        <input type="password" id="exp-pwd2" placeholder="Resaisir le mot de passe" />
+      </div>
+      <label style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text-muted);margin-top:6px;">
+        <input type="checkbox" id="exp-plain" /> Exporter en clair (non chiffré)
+      </label>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal>Annuler</button>
+      <button class="btn btn-primary" id="btn-do-export">Télécharger</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: Import ===================== -->
+<div class="modal-overlay" id="modal-import">
+  <div class="modal small">
+    <div class="modal-head">
+      <div>
+        <h3>Importer une archive</h3>
+        <p>Restaurer l'état depuis un fichier JSON exporté.</p>
+      </div>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+        <div>L'import <strong>remplacera</strong> les données actuelles. Pensez à exporter au préalable si nécessaire.</div>
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label for="imp-file">Fichier (.json)</label>
+        <input type="file" id="imp-file" accept=".json,application/json" />
+      </div>
+      <div class="field">
+        <label for="imp-pwd">Mot de passe (si fichier chiffré)</label>
+        <input type="password" id="imp-pwd" placeholder="Laisser vide si fichier en clair" />
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal>Annuler</button>
+      <button class="btn btn-primary" id="btn-do-import">Importer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MODAL: Confirm reset ===================== -->
+<div class="modal-overlay" id="modal-reset">
+  <div class="modal small">
+    <div class="modal-head">
+      <div>
+        <h3>Réinitialiser toutes les données</h3>
+        <p>Cette action est irréversible.</p>
+      </div>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+    <div class="modal-body">
+      <div class="alert">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+        <div>Toutes les exigences seront remises à <strong>non commencé</strong>, le journal d'audit sera effacé et les responsables/preuves/commentaires supprimés. Le référentiel RGS reste inchangé.</div>
+      </div>
+      <p style="margin-top:14px;font-size:13px;">Tapez <strong>REINITIALISER</strong> pour confirmer :</p>
+      <input type="text" id="reset-confirm" class="" style="border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:13.5px;width:100%;" />
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" data-close-modal>Annuler</button>
+      <button class="btn btn-danger" id="btn-do-reset">Réinitialiser</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================================
+   1. RÉFÉRENTIEL RGS (extrait des PDF fournis)
+   ========================================================================= */
+const REFERENTIEL = {"metadata": {"version": "RGS v2.0", "source": "Référentiel Général de Sécurité v2.0 - ANSSI (arrêté du 13 juin 2014)", "extracted_at": "2026-05-21", "note": "Identifiants conformes aux numéros de sections/chapitres présents dans les PDF originaux (le RGS n'utilise pas d'identifiants 'EXI-XX'). Sélection des exigences actionnables pour une entreprise privée."}, "sections": [{"id": "corps", "code": "RGS-Corps", "title": "Corps du texte RGS", "source": "RGS_v-2-00_Corps_du_texte.pdf", "description": "Cadre général du RGS : démarche de mise en conformité, règles techniques transverses, recommandations de gouvernance SSI.", "subsections": [{"id": "corps-1", "title": "Démarche de mise en conformité", "items": [{"id": "corps-1-1", "ref": "Chap. 2.1", "title": "Réaliser une analyse des risques", "description": "Identifier les menaces, estimer les impacts et décider des actions à mettre en oeuvre (cadre ISO 27005 / EBIOS recommandé)."}, {"id": "corps-1-2", "ref": "Chap. 2.2", "title": "Définir les objectifs de sécurité", "description": "Formaliser les objectifs en disponibilité, intégrité, confidentialité, authentification et traçabilité."}, {"id": "corps-1-3", "ref": "Chap. 2.3", "title": "Choisir et mettre en oeuvre des mesures de sécurité adaptées", "description": "Sélectionner des mesures techniques et organisationnelles couvrant les objectifs de sécurité."}, {"id": "corps-1-4", "ref": "Chap. 2.4", "title": "Homologuer la sécurité du système d'information", "description": "Prononcer une décision formelle d'homologation appuyée sur un dossier d'homologation avant mise en service."}, {"id": "corps-1-5", "ref": "Chap. 2.5", "title": "Mettre en place un suivi opérationnel de la sécurité", "description": "Collecter et analyser les journaux, mener des audits, traiter les incidents, gérer les droits d'accès et la veille."}]}, {"id": "corps-2", "title": "Règles techniques transverses", "items": [{"id": "corps-2-1", "ref": "Chap. 3.1", "title": "Respecter les règles cryptographiques des annexes B1, B2 et B3", "description": "Tout mécanisme cryptographique doit être conforme aux annexes B (mécanismes, gestion de clés, authentification)."}, {"id": "corps-2-2", "ref": "Chap. 3.2.a", "title": "Encadrer l'usage des certificats électroniques (PSCE)", "description": "Les certificats utilisés (authentification, signature, cachet, chiffrement) doivent être conformes aux PC Types A2 et A3."}, {"id": "corps-2-3", "ref": "Chap. 3.2.b", "title": "Encadrer l'usage de l'horodatage électronique (PSHE)", "description": "Les contremarques de temps doivent être conformes à la Politique d'horodatage type (annexe A5)."}, {"id": "corps-2-4", "ref": "Chap. 4", "title": "Sécuriser les accusés d'enregistrement et de réception", "description": "Horodater, signer/cacheter les accusés avec des mécanismes conformes au RGS ; les conserver."}]}, {"id": "corps-3", "title": "Recours aux produits et prestataires qualifiés", "items": [{"id": "corps-3-1", "ref": "Chap. 5.1", "title": "Privilégier les produits de sécurité qualifiés ANSSI", "description": "Recourir aux produits qualifiés élémentaire / standard / renforcé lorsque disponibles ; sinon attester formellement de la conformité au RGS."}, {"id": "corps-3-2", "ref": "Chap. 5.2", "title": "Privilégier les prestataires de services de confiance (PSCO) qualifiés", "description": "Recourir à des PSCE, PSHE et prestataires d'audit qualifiés par un organisme habilité."}]}, {"id": "corps-4", "title": "Bonnes pratiques de gouvernance SSI", "items": [{"id": "corps-4-1", "ref": "Chap. 7.1.a", "title": "Organiser les responsabilités SSI", "description": "Mettre en place une chaîne fonctionnelle SSI (RSSI/OSSI/correspondants) avec moyens et délégations formalisés."}, {"id": "corps-4-2", "ref": "Chap. 7.1.b", "title": "Mettre en place un SMSI", "description": "Implémenter un système de management de la sécurité de l'information (référentiel ISO 27001 recommandé)."}, {"id": "corps-4-3", "ref": "Chap. 7.1.c", "title": "Élaborer une politique de sécurité des SI (PSSI)", "description": "Rédiger, faire valider et maintenir une PSSI générale et/ou déclinée par domaine."}, {"id": "corps-4-4", "ref": "Chap. 7.2", "title": "Impliquer la direction dans les décisions SSI", "description": "Faire valider par la direction les objectifs de sécurité, les orientations stratégiques et les investissements SSI."}, {"id": "corps-4-5", "ref": "Chap. 7.3", "title": "Intégrer la SSI dans les projets", "description": "Adapter l'effort à l'enjeu et prévoir les livrables SSI dès l'étude d'opportunité (guide GISSIP)."}, {"id": "corps-4-6", "ref": "Chap. 7.5", "title": "Former et sensibiliser le personnel", "description": "Former les agents, contractants et tiers à la SSI ; assurer une sensibilisation régulière."}, {"id": "corps-4-7", "ref": "Chap. 7.6", "title": "Intégrer la sécurité dans les contrats et les achats", "description": "Inclure les exigences SSI (maintenance, propriété code source, réversibilité, validation/recette, points de contact) dans les appels d'offres."}, {"id": "corps-4-8", "ref": "Chap. 7.7", "title": "Maîtriser les risques liés à l'externalisation et au cloud", "description": "Appliquer les prescriptions du guide ANSSI 'Maîtriser les risques de l'infogérance' avec clauses types adaptées."}, {"id": "corps-4-9", "ref": "Chap. 7.8", "title": "Mettre en place des mécanismes de défense des SI", "description": "Cartographier les SI et interconnexions, détecter les malveillances, journaliser, conserver les preuves."}, {"id": "corps-4-10", "ref": "Chap. 7.10", "title": "Élaborer plans de continuité et de reprise d'activité", "description": "Mettre en oeuvre PCA et PRA documentés, testés et mis à jour régulièrement."}, {"id": "corps-4-11", "ref": "Chap. 7.11", "title": "Réaliser des audits réguliers du SI", "description": "Procéder à des audits réguliers de sécurité ; privilégier les prestataires d'audit qualifiés (PASSI, annexe C)."}, {"id": "corps-4-12", "ref": "Chap. 7.12", "title": "Réaliser une veille sur les menaces et vulnérabilités", "description": "Suivre les alertes du CERT-FR, des éditeurs et appliquer les correctifs."}]}]}, {"id": "a2", "code": "RGS-A2", "title": "Annexe A2 - PC Type - Certificats électroniques de personne", "source": "RGS_v-2-0_A2.pdf", "description": "Politique de certification type applicable aux PSCE délivrant des certificats électroniques à des personnes physiques (authentification, signature, chiffrement, double usage). Applicable si l'entreprise opère sa propre AC interne ou exige sa conformité d'un PSCE.", "subsections": [{"id": "a2-1", "title": "Publication d'informations", "items": [{"id": "a2-1-1", "ref": "§II.1-II.4", "title": "Publier la PC, le certificat d'AC et les conditions d'utilisation", "description": "Désigner l'entité publiant la PC, certificats d'AC, LCR/OCSP, conditions d'utilisation ; définir les délais et le contrôle d'accès."}]}, {"id": "a2-2", "title": "Identification et authentification du porteur", "items": [{"id": "a2-2-1", "ref": "§III.1", "title": "Définir les règles de nommage des porteurs", "description": "Types de noms, unicité, gestion des marques déposées et règles de pseudonymisation."}, {"id": "a2-2-2", "ref": "§III.2.3", "title": "Valider l'identité d'un individu lors de la demande", "description": "Vérification d'identité du porteur selon le niveau de sécurité (*, **, ***) avec face-à-face le cas échéant."}, {"id": "a2-2-3", "ref": "§III.2.5", "title": "Valider l'autorité du demandeur", "description": "Vérifier que le demandeur est habilité à demander un certificat pour le porteur (mandataire de certification)."}, {"id": "a2-2-4", "ref": "§III.4", "title": "Identifier et valider une demande de révocation", "description": "Procédure permettant d'authentifier la demande de révocation et son origine."}]}, {"id": "a2-3", "title": "Cycle de vie des certificats", "items": [{"id": "a2-3-1", "ref": "§IV.1", "title": "Encadrer le processus de demande de certificat", "description": "Définir l'origine et les responsabilités pour l'établissement d'une demande de certificat."}, {"id": "a2-3-2", "ref": "§IV.3", "title": "Encadrer la délivrance et la remise du certificat", "description": "Actions de l'AC pour la délivrance, notification au porteur et conditions de remise sécurisée."}, {"id": "a2-3-3", "ref": "§IV.9", "title": "Gérer la révocation des certificats", "description": "Causes, procédure, délais maximaux de traitement et de publication des LCR (et OCSP le cas échéant)."}, {"id": "a2-3-4", "ref": "§IV.9.7-IV.9.9", "title": "Publier des informations d'état des certificats", "description": "Mettre en place LCR (fréquence et durée de validité) et/ou un service OCSP de vérification en ligne."}, {"id": "a2-3-5", "ref": "§IV.12", "title": "Encadrer le séquestre et le recouvrement de clés", "description": "Politique de recouvrement (séquestre, encapsulation des clés de session) si applicable."}]}, {"id": "a2-4", "title": "Mesures de sécurité non techniques", "items": [{"id": "a2-4-1", "ref": "§V.1", "title": "Mettre en place des mesures de sécurité physique", "description": "Sites sécurisés : contrôle d'accès, alimentation/climatisation, protection incendie/eau, sauvegardes hors site."}, {"id": "a2-4-2", "ref": "§V.2.1-V.2.4", "title": "Définir des rôles de confiance et la séparation des attributions", "description": "Formaliser les rôles, le nombre de personnes par tâche critique et les séparations de fonctions."}, {"id": "a2-4-3", "ref": "§V.3", "title": "Encadrer les mesures vis-à-vis du personnel", "description": "Vérification d'antécédents, formation initiale et continue, sanctions, prestataires externes."}, {"id": "a2-4-4", "ref": "§V.4", "title": "Mettre en place une journalisation d'audit", "description": "Types d'événements, fréquence de traitement, conservation, protection et sauvegarde des journaux."}, {"id": "a2-4-5", "ref": "§V.5", "title": "Archiver les données", "description": "Définir types de données archivées, période, protection, horodatage et procédures de récupération."}, {"id": "a2-4-6", "ref": "§V.7", "title": "Gérer reprise sur incident, compromission et sinistre", "description": "Procédures de remontée d'incidents, reprise sur corruption ou compromission, continuité d'activité."}, {"id": "a2-4-7", "ref": "§V.8", "title": "Préparer la fin de vie de l'IGC", "description": "Procédures de cessation d'activité de l'AC et transfert/destruction des données."}]}, {"id": "a2-5", "title": "Mesures de sécurité techniques", "items": [{"id": "a2-5-1", "ref": "§VI.1", "title": "Encadrer la génération et l'installation des bi-clés", "description": "Génération, transmission au porteur, tailles de clé, objectifs d'usage."}, {"id": "a2-5-2", "ref": "§VI.2", "title": "Protéger les clés privées et les modules cryptographiques", "description": "Modules conformes, contrôle multi-personnes, séquestre, copie de secours, méthodes d'activation/destruction."}, {"id": "a2-5-3", "ref": "§VI.2.11", "title": "Utiliser un module cryptographique qualifié", "description": "Niveau de qualification du module cryptographique et des dispositifs de protection des éléments secrets."}, {"id": "a2-5-4", "ref": "§VI.4", "title": "Protéger les données d'activation", "description": "Génération, installation et protection des données d'activation des clés privées."}, {"id": "a2-5-5", "ref": "§VI.5", "title": "Mettre en place des mesures de sécurité des systèmes informatiques", "description": "Exigences techniques sur les systèmes informatiques de l'IGC ; niveau de qualification."}, {"id": "a2-5-6", "ref": "§VI.7", "title": "Mettre en place des mesures de sécurité réseau", "description": "Protection des échanges entre composantes de l'IGC et avec l'extérieur."}]}, {"id": "a2-6", "title": "Audit de conformité", "items": [{"id": "a2-6-1", "ref": "§VIII.1-VIII.5", "title": "Auditer la conformité de l'AC à sa PC", "description": "Audits périodiques par évaluateurs indépendants, suivi des conclusions et communication des résultats."}]}]}, {"id": "a3", "code": "RGS-A3", "title": "Annexe A3 - PC Type - Certificats électroniques de services applicatifs", "source": "RGS_v-2-0_A3.pdf (+ errata 2016)", "description": "Politique de certification type applicable aux certificats de services applicatifs (authentification serveur, cachet). Reprend la structure de A2 avec des spécificités pour les machines.", "subsections": [{"id": "a3-1", "title": "Identification du service applicatif", "items": [{"id": "a3-1-1", "ref": "§III.1", "title": "Définir les règles de nommage des services applicatifs", "description": "Format et unicité du nom (FQDN, identifiant organisationnel) pour les certificats serveur ou cachet."}, {"id": "a3-1-2", "ref": "§III.2.2", "title": "Valider l'identité de l'organisme demandeur", "description": "Vérifier l'existence et l'identité de l'entité demandant le certificat (statuts, KBis, etc.)."}, {"id": "a3-1-3", "ref": "§III.2.3", "title": "Valider la possession du nom de domaine ou de l'identifiant", "description": "Pour les certificats d'authentification serveur, valider que l'organisme contrôle le FQDN."}]}, {"id": "a3-2", "title": "Cycle de vie des certificats de services applicatifs", "items": [{"id": "a3-2-1", "ref": "§IV.1-IV.4", "title": "Encadrer la demande, le traitement et la délivrance", "description": "Processus complet de demande, vérification, génération et remise du certificat au mandataire."}, {"id": "a3-2-2", "ref": "§IV.9", "title": "Gérer la révocation des certificats de services applicatifs", "description": "Causes, procédure et délais de traitement des révocations (compromission de clé, fin de service)."}]}, {"id": "a3-3", "title": "Mesures de sécurité", "items": [{"id": "a3-3-1", "ref": "§V", "title": "Appliquer les mesures de sécurité non techniques", "description": "Sécurité physique, rôles de confiance, personnel, journalisation, archivage, reprise sur incident (cf. A2)."}, {"id": "a3-3-2", "ref": "§VI", "title": "Appliquer les mesures de sécurité techniques", "description": "Génération et protection des clés privées via modules cryptographiques qualifiés."}, {"id": "a3-3-3", "ref": "§VI.3.2 (errata)", "title": "Borner la durée de vie des bi-clés et certificats à 3 ans", "description": "Durée maximale de vie 3 ans ; cas particulier pour cachet d'horodatage borné par la durée cryptographique et le certificat AC émettrice (errata 2016)."}]}]}, {"id": "a4", "code": "RGS-A4", "title": "Annexe A4 - Profils de Certificats / LCR / OCSP et algorithmes cryptographiques", "source": "RGS_v-2-0_A4.pdf", "description": "Spécifications techniques X.509 sur le format des certificats, LCR et OCSP, et les algorithmes cryptographiques utilisables. Applicable principalement aux développeurs d'IGC.", "subsections": [{"id": "a4-1", "title": "Profils des certificats", "items": [{"id": "a4-1-1", "ref": "§II.1", "title": "Conformer le format des certificats d'AC au profil X.509", "description": "Champs de base et extensions (basicConstraints, keyUsage, etc.) conformes aux exigences de l'annexe."}, {"id": "a4-1-2", "ref": "§II.2", "title": "Conformer le format des certificats porteurs", "description": "Champs et extensions des certificats de personnes (authentification, signature, chiffrement)."}, {"id": "a4-1-3", "ref": "§II.3", "title": "Conformer le format des certificats de machines", "description": "Champs et extensions des certificats d'authentification serveur et de cachet."}]}, {"id": "a4-2", "title": "Profils LCR et OCSP", "items": [{"id": "a4-2-1", "ref": "§III", "title": "Conformer le format des LCR au profil défini", "description": "Champs de base et extensions des Listes de Certificats Révoqués."}, {"id": "a4-2-2", "ref": "§IV", "title": "Conformer les réponses OCSP au profil défini", "description": "Format des réponses du service de vérification en ligne de la révocation."}]}, {"id": "a4-3", "title": "Algorithmes cryptographiques", "items": [{"id": "a4-3-1", "ref": "§V", "title": "Utiliser des algorithmes cryptographiques conformes", "description": "Algorithmes de signature, hachage et tailles de clés conformes aux annexes B1 et B2."}]}]}, {"id": "a5", "code": "RGS-A5", "title": "Annexe A5 - Politique d'horodatage type", "source": "RGS_v-2-0_A5.pdf", "description": "Politique applicable aux prestataires de services d'horodatage électronique (PSHE). Niveau de sécurité unique. Applicable si l'entreprise utilise ou opère un service d'horodatage qualifié.", "subsections": [{"id": "a5-1", "title": "Politique et déclaration des pratiques", "items": [{"id": "a5-1-1", "ref": "§III-IV", "title": "Rédiger une politique d'horodatage et une DPH", "description": "Définir la politique d'horodatage (PH) et la déclaration des pratiques (DPH) de l'autorité d'horodatage."}, {"id": "a5-1-2", "ref": "§V", "title": "Publier les conditions générales d'utilisation du service", "description": "Définir les obligations de l'abonné et de l'utilisateur, et les limites de service."}]}, {"id": "a5-2", "title": "Obligations et exigences opérationnelles", "items": [{"id": "a5-2-1", "ref": "§VI.1.1", "title": "Définir les obligations de l'Autorité d'horodatage", "description": "Engagements de disponibilité, fiabilité et conformité du service délivré."}, {"id": "a5-2-2", "ref": "§VI.2.1", "title": "Gérer les requêtes de contremarques de temps", "description": "Traitement des requêtes, format des réponses, traçabilité des opérations."}, {"id": "a5-2-3", "ref": "§VI.2.2", "title": "Tenir des fichiers d'audit", "description": "Journalisation des événements liés au service d'horodatage avec protection des journaux."}, {"id": "a5-2-4", "ref": "§VI.2.4", "title": "Synchroniser l'horloge avec une source de temps de référence", "description": "Synchronisation avec une source fiable (UTC) et surveillance des dérives."}, {"id": "a5-2-5", "ref": "§VI.2.6", "title": "Définir une procédure en cas de compromission de l'AH", "description": "Plan de réaction (révocation, communication, reprise) en cas de compromission de la clé de l'unité d'horodatage."}, {"id": "a5-2-6", "ref": "§VI.2.7", "title": "Préparer la fin d'activité du service d'horodatage", "description": "Procédure de cessation, transfert ou destruction des éléments du service."}]}, {"id": "a5-3", "title": "Exigences physiques, procédurales et organisationnelles", "items": [{"id": "a5-3-1", "ref": "§VI.3.1", "title": "Mettre en place des mesures de sécurité physique et environnementale", "description": "Contrôle d'accès, alimentation, protection contre les sinistres, sauvegardes."}, {"id": "a5-3-2", "ref": "§VI.3.2", "title": "Définir des procédures de sécurité (rôles, séparation)", "description": "Rôles de confiance, séparation des attributions, contrôles multi-personnes."}, {"id": "a5-3-3", "ref": "§VI.3.3", "title": "Mettre en place des mesures organisationnelles", "description": "Compétences du personnel, formation, vérification d'antécédents, sanctions."}]}, {"id": "a5-4", "title": "Exigences de sécurité techniques", "items": [{"id": "a5-4-1", "ref": "§VI.4.1", "title": "Assurer l'exactitude temporelle", "description": "Garantir la précision de la datation conforme aux exigences (annexe 5)."}, {"id": "a5-4-2", "ref": "§VI.4.2-VI.4.4", "title": "Générer et protéger les clés des unités d'horodatage", "description": "Génération, certification et protection des clés privées des UH dans un module qualifié."}, {"id": "a5-4-3", "ref": "§VI.4.7", "title": "Utiliser des algorithmes cryptographiques obligatoires", "description": "Conformité aux algorithmes spécifiés (renvoi vers les annexes B)."}, {"id": "a5-4-4", "ref": "§IX.2", "title": "Utiliser un module d'horodatage qualifié", "description": "Le module d'horodatage doit faire l'objet d'une qualification."}]}]}, {"id": "b2", "code": "RGS-B2", "title": "Annexe B2 - Gestion des clés cryptographiques", "source": "RGS_v-2-0_B2.pdf", "description": "Règles applicables à la gestion des clés utilisées dans les mécanismes cryptographiques (cycle de vie : génération, affectation, enrôlement, utilisation, renouvellement, recouvrement).", "subsections": [{"id": "b2-1", "title": "Architecture et impact des clés", "items": [{"id": "b2-1-1", "ref": "RègleImpact-1", "title": "Évaluer l'impact de chaque clé dans le système", "description": "Analyser l'impact opérationnel et de sécurité de chaque clé dans l'architecture de gestion de clés."}, {"id": "b2-1-2", "ref": "RègleDurée-1", "title": "Prendre en compte la durée d'utilisation dans l'étude d'impact", "description": "L'étude d'impact d'une clé doit prendre en compte sa durée d'utilisation."}, {"id": "b2-1-3", "ref": "RègleImpactSystémique-1", "title": "Prévoir les procédures de récupération suite à compromission systémique", "description": "Procédures de récupération en cas de compromission affectant plusieurs clés/composants."}]}, {"id": "b2-2", "title": "Génération des clés", "items": [{"id": "b2-2-1", "ref": "RègleAléaLocal-1", "title": "Utiliser un générateur d'aléa qualifié pour la génération locale", "description": "La génération locale d'une clé aléatoire doit faire appel à un générateur d'aléa conforme aux exigences cryptographiques."}, {"id": "b2-2-2", "ref": "RègleDifférentiation-1", "title": "Utiliser une fonction de différenciation conforme", "description": "La différenciation locale d'une clé doit faire appel à un mécanisme cryptographique conforme."}, {"id": "b2-2-3", "ref": "RègleAléaCentral-1", "title": "Utiliser un générateur d'aléa qualifié pour la génération centralisée", "description": "La génération centralisée doit reposer sur un générateur d'aléa fiable."}, {"id": "b2-2-4", "ref": "RègleGénérationCentralisée-1", "title": "Sécuriser la génération centralisée de clés", "description": "Exigences sur la génération centralisée d'une clé cryptographique aléatoire."}, {"id": "b2-2-5", "ref": "RègleDérivation-1", "title": "Protéger la clé maître d'un mécanisme de dérivation", "description": "La clé maître d'un mécanisme de dérivation de clé doit être exploitée dans un environnement de confiance."}, {"id": "b2-2-6", "ref": "RègleDérivationSignature-1", "title": "Ne pas dériver les clés de signature", "description": "La génération d'une clé de signature ne doit pas faire intervenir un mécanisme de dérivation."}]}, {"id": "b2-3", "title": "Affectation et usage des clés", "items": [{"id": "b2-3-1", "ref": "RègleUsage-1", "title": "Garantir l'unicité de l'usage d'une clé", "description": "L'usage d'une clé doit être unique (signature ≠ chiffrement, etc.)."}, {"id": "b2-3-2", "ref": "RègleAffectation-1", "title": "Sécuriser les mécanismes d'affectation des clés", "description": "Les mécanismes cryptographiques utilisés lors de l'affectation d'une clé doivent être conformes."}]}, {"id": "b2-4", "title": "Enrôlement et acheminement", "items": [{"id": "b2-4-1", "ref": "RègleEnrôlementPrivatif-1", "title": "Sécuriser le premier enrôlement de l'utilisateur", "description": "Lors du premier enrôlement, l'utilisateur final doit bénéficier de mesures de sécurité spécifiques."}, {"id": "b2-4-2", "ref": "RègleEnrôlementIGC-1", "title": "Sécuriser le premier enrôlement dans une IGC", "description": "Procédures d'enrôlement initial dans un système avec tiers de confiance."}, {"id": "b2-4-3", "ref": "RègleAcheminemementCléCentral-1", "title": "Sécuriser l'acheminement d'une clé générée centralement", "description": "L'acheminement jusqu'à l'utilisateur final d'une clé cryptographique générée centralement doit être protégé."}, {"id": "b2-4-4", "ref": "RègleInjectionCléLocale-1", "title": "Sécuriser l'injection des clés générées localement", "description": "L'injection d'une clé cryptographique générée localement doit bénéficier de mesures de protection."}, {"id": "b2-4-5", "ref": "RègleInjectionCléCentral-1", "title": "Sécuriser l'injection des clés acheminées", "description": "L'injection dans l'environnement de confiance de l'utilisateur d'une clé acheminée doit être protégée."}]}, {"id": "b2-5", "title": "Utilisation des clés", "items": [{"id": "b2-5-1", "ref": "RègleEnvironnementConfiance-1", "title": "Utiliser les clés dans un environnement de confiance", "description": "L'utilisation d'une clé cryptographique dans un système applicatif doit se faire dans un environnement de confiance."}, {"id": "b2-5-2", "ref": "RègleVérificationAuthenticité-1", "title": "Vérifier l'authenticité d'une clé avant utilisation", "description": "Avant toute utilisation d'une clé dans un système applicatif, son authenticité doit être vérifiée."}, {"id": "b2-5-3", "ref": "RègleVérificationUtilisabilité-1", "title": "Vérifier l'utilisabilité d'une clé avant utilisation", "description": "Avant utilisation, vérifier que la clé n'est ni révoquée, ni expirée, ni inutilisable."}]}, {"id": "b2-6", "title": "Fin de vie, renouvellement, recouvrement", "items": [{"id": "b2-6-1", "ref": "RègleFinUtilisation-1", "title": "Prévoir la fin de vie des clés", "description": "Une architecture de gestion de clés doit prévoir la fin de vie de l'ensemble des clés."}, {"id": "b2-6-2", "ref": "RègleEffacement-1", "title": "Effacer les clés dont la durée d'utilisation est dépassée", "description": "Une clé périmée doit être effacée des environnements la stockant."}, {"id": "b2-6-3", "ref": "RègleRenouvellement-1", "title": "Prévoir le renouvellement des clés", "description": "Une architecture de gestion de clés doit prévoir le renouvellement de l'ensemble des clés."}, {"id": "b2-6-4", "ref": "RègleRecouvrement-1", "title": "Sécuriser les fonctions de recouvrement", "description": "Une architecture prévoyant le recouvrement doit l'encadrer (autorisations, traçabilité, intégrité)."}]}]}, {"id": "b3", "code": "RGS-B3", "title": "Annexe B3 - Mécanismes d'authentification", "source": "RGS_v-2-0_B3.pdf", "description": "Règles et recommandations applicables aux mécanismes d'authentification : machines, personnes vis-à-vis d'une machine, authentification de bout-en-bout.", "subsections": [{"id": "b3-1", "title": "Authentification de machines", "items": [{"id": "b3-1-1", "ref": "RègleProtocole", "title": "Utiliser un protocole d'authentification reconnu entre machines", "description": "L'authentification entre deux machines doit faire intervenir un protocole d'authentification éprouvé."}, {"id": "b3-1-2", "ref": "RègleGestionClés", "title": "Mettre en oeuvre une gestion de clés conforme (B2)", "description": "L'authentification entre machines doit s'appuyer sur une gestion de clés conforme à l'annexe B2."}, {"id": "b3-1-3", "ref": "RègleTiersDeConfiance-1", "title": "Encadrer l'usage d'un tiers de confiance", "description": "Si un tiers de confiance est utilisé directement, il doit être authentifié."}, {"id": "b3-1-4", "ref": "RègleTiersDeConfiance-2", "title": "Vérifier l'autorisation du tiers de confiance", "description": "Le tiers de confiance utilisé directement doit être autorisé à fournir le service d'authentification."}, {"id": "b3-1-5", "ref": "RègleEffacement", "title": "Effacer les éléments secrets à la déconnexion", "description": "À la déconnexion d'une session authentifiée, les éléments secrets temporaires doivent être effacés."}, {"id": "b3-1-6", "ref": "RègleAudit", "title": "Auditer les erreurs durant une session authentifiée", "description": "Toute erreur survenant au cours d'une session authentifiée doit générer une trace d'audit."}]}, {"id": "b3-2", "title": "Authentification de personnes", "items": [{"id": "b3-2-1", "ref": "RègleAuthentification", "title": "Authentifier les utilisateurs auprès d'un SI distant", "description": "L'authentification d'un utilisateur auprès d'un SI distant doit faire appel à un mécanisme conforme."}, {"id": "b3-2-2", "ref": "RègleDéverrouillage", "title": "Sécuriser l'environnement de confiance local", "description": "L'environnement de confiance local intervenant dans l'authentification doit être protégé par un mécanisme de déverrouillage."}, {"id": "b3-2-3", "ref": "RègleDéverrouillagePersonnel", "title": "Activer l'environnement de confiance avec un secret personnel", "description": "L'activation de l'environnement de confiance local doit reposer sur un élément personnel (PIN, mot de passe, biométrie)."}]}]}, {"id": "c", "code": "RGS-C", "title": "Annexe C - Prestataires d'audit de la sécurité des SI (PASSI)", "source": "RGS_v-2-0_C.pdf", "description": "Référentiel d'exigences applicables aux prestataires d'audit SSI (PASSI). Pertinent pour une entreprise privée si elle souhaite se qualifier PASSI ou si elle commandite des audits selon ce référentiel.", "subsections": [{"id": "c-1", "title": "Activités d'audit visées", "items": [{"id": "c-1-1", "ref": "§II.1", "title": "Maîtriser l'audit d'architecture", "description": "Compétence pour auditer l'architecture d'un système d'information."}, {"id": "c-1-2", "ref": "§II.2", "title": "Maîtriser l'audit de configuration", "description": "Compétence pour auditer les configurations des équipements."}, {"id": "c-1-3", "ref": "§II.3", "title": "Maîtriser l'audit de code source", "description": "Compétence pour auditer du code source applicatif."}, {"id": "c-1-4", "ref": "§II.4", "title": "Maîtriser les tests d'intrusion", "description": "Compétence pour réaliser des tests d'intrusion."}, {"id": "c-1-5", "ref": "§II.5", "title": "Maîtriser l'audit organisationnel et physique", "description": "Compétence pour auditer la gouvernance, les processus et la sécurité physique."}]}, {"id": "c-2", "title": "Exigences générales du prestataire d'audit", "items": [{"id": "c-2-1", "ref": "§IV.1.a-l", "title": "Respecter les exigences générales du prestataire", "description": "Statut juridique, transparence des informations, impartialité, langue française, loyauté."}, {"id": "c-2-2", "ref": "§IV.2.a", "title": "Disposer d'une charte d'éthique", "description": "La charte doit couvrir loyauté, discrétion, impartialité, indépendance et signalement d'illicéité."}, {"id": "c-2-3", "ref": "§IV.2.b", "title": "Faire signer la charte d'éthique aux auditeurs", "description": "L'ensemble des auditeurs doivent signer la charte d'éthique avant tout audit."}, {"id": "c-2-4", "ref": "§IV.3.a-b", "title": "Disposer de ressources suffisantes et compétentes", "description": "Effectif suffisant et adéquation des compétences des auditeurs pour chaque audit."}, {"id": "c-2-5", "ref": "§IV.3.c-d", "title": "Maintenir les compétences et vérifier les antécédents", "description": "Processus de formation continue et de veille ; vérification des CV et casier judiciaire à l'embauche."}, {"id": "c-2-6", "ref": "§IV.3.e", "title": "Mettre en place un processus disciplinaire", "description": "Processus disciplinaire pour les salariés en infraction (sécurité ou charte d'éthique)."}, {"id": "c-2-7", "ref": "§IV.4", "title": "Protéger les informations sensibles relatives aux audits", "description": "Protection au minimum au niveau Diffusion Restreinte ; application du Guide d'hygiène informatique ANSSI."}]}, {"id": "c-3", "title": "Exigences relatives aux auditeurs", "items": [{"id": "c-3-1", "ref": "§V.1", "title": "Disposer des aptitudes générales (ISO 19011)", "description": "Qualités personnelles, maîtrise réglementaire, qualités rédactionnelles, veille."}, {"id": "c-3-2", "ref": "§V.3", "title": "Maîtriser la méthodologie d'audit ISO 19011", "description": "L'auditeur doit maîtriser les bonnes pratiques ISO 19011 et être compétent dans au moins une activité d'audit."}, {"id": "c-3-3", "ref": "§V.4", "title": "Encadrer contractuellement les auditeurs", "description": "Contrat de travail avec le prestataire, signature de la charte, acceptation de l'évaluation personnelle."}]}, {"id": "c-4", "title": "Déroulement d'un audit", "items": [{"id": "c-4-1", "ref": "§VI.1", "title": "Établir une convention d'audit complète", "description": "Convention décrivant périmètre, rôles, autorisations, dispositions logistiques, éthique, non-divulgation, livrables, propriété intellectuelle."}, {"id": "c-4-2", "ref": "§VI.2.a-c", "title": "Nommer un responsable d'équipe et préparer l'audit", "description": "Désignation du responsable, constitution de l'équipe, contact préalable avec l'audité."}, {"id": "c-4-3", "ref": "§VI.2.d", "title": "S'assurer de l'accord des représentants légaux", "description": "Vérifier que les représentants légaux des entités impactées ont été avertis et ont donné leur accord."}, {"id": "c-4-4", "ref": "§VI.2.e-f", "title": "Élaborer un plan d'audit formalisé", "description": "Plan couvrant objectifs, champs, critères, périmètre, dates/lieux, équipe, confidentialité."}, {"id": "c-4-5", "ref": "§VI.2.h", "title": "Tenir une réunion formelle de lancement", "description": "L'audit ne doit débuter qu'après une réunion formelle confirmant l'accord sur les modalités."}, {"id": "c-4-6", "ref": "§VI.2.i", "title": "Sensibiliser le client à la préservation des données", "description": "Le prestataire doit sensibiliser le client à la sauvegarde des données et systèmes avant l'audit."}, {"id": "c-4-7", "ref": "§VI.3-VI.6", "title": "Conduire l'audit selon les exigences spécifiques par activité", "description": "Exigences spécifiques pour audit d'architecture, configuration, code source, tests d'intrusion, organisationnel."}, {"id": "c-4-8", "ref": "§VI.7-VI.8", "title": "Rédiger un rapport d'audit et conclure formellement", "description": "Rapport structuré avec recommandations adaptées aux publics, restitution formelle et destruction/conservation des données."}]}]}, {"id": "crypto", "code": "RGS-B1", "title": "Guide des mécanismes cryptographiques (annexe B1)", "source": "anssi-guide-mecanismes_crypto-2.04.pdf", "description": "Règles et recommandations sur le choix et le dimensionnement des mécanismes cryptographiques (annexe B1 du RGS). Applicable au développement et à l'intégration de mécanismes cryptographiques.", "subsections": [{"id": "crypto-1", "title": "Cryptographie symétrique", "items": [{"id": "crypto-1-1", "ref": "RègleCléSym-1", "title": "Respecter la taille minimale des clés symétriques", "description": "Les clés symétriques doivent avoir une taille minimale conforme au niveau de sécurité requis (128 bits minimum)."}, {"id": "crypto-1-2", "ref": "RègleBlocSym-1", "title": "Respecter la taille minimale des blocs", "description": "Les algorithmes de chiffrement par bloc doivent utiliser des blocs d'une taille minimale conforme."}, {"id": "crypto-1-3", "ref": "RègleAlgoBloc-1 / -2", "title": "Utiliser des algorithmes de chiffrement par bloc reconnus", "description": "Utiliser des algorithmes de chiffrement par bloc évalués (AES recommandé) ; éviter les algorithmes non éprouvés."}, {"id": "crypto-1-4", "ref": "RègleModeChiff", "title": "Utiliser un mode opératoire de chiffrement sûr", "description": "Les modes opératoires de chiffrement doivent garantir la sécurité (CBC, CTR, GCM avec précautions)."}, {"id": "crypto-1-5", "ref": "RègleChiffFlot-1 / -2", "title": "Encadrer l'usage du chiffrement par flot", "description": "Les algorithmes de chiffrement par flot doivent respecter les exigences de sécurité."}, {"id": "crypto-1-6", "ref": "RègleIntegSym", "title": "Garantir l'intégrité avec un mécanisme symétrique reconnu", "description": "L'authentification/intégrité de messages doit s'appuyer sur un mécanisme reconnu (HMAC-SHA-2, CMAC)."}]}, {"id": "crypto-2", "title": "Fonctions de hachage", "items": [{"id": "crypto-2-1", "ref": "RègleHash-1", "title": "Utiliser une fonction de hachage de taille suffisante", "description": "La fonction de hachage doit produire une empreinte d'au moins 256 bits."}, {"id": "crypto-2-2", "ref": "RègleHash-2", "title": "Utiliser une fonction de hachage sans faiblesse connue", "description": "Utiliser SHA-256, SHA-384, SHA-512 ou SHA-3 ; éviter SHA-1 et MD5."}]}, {"id": "crypto-3", "title": "Cryptographie asymétrique", "items": [{"id": "crypto-3-1", "ref": "RègleFactorisation-1 à -4", "title": "Respecter les exigences sur les modules de factorisation (RSA)", "description": "Tailles minimales de modules RSA conformes (au moins 2048 bits, 3072 bits recommandé long terme)."}, {"id": "crypto-3-2", "ref": "RègleLogp", "title": "Respecter les exigences sur le logarithme discret dans GF(p)", "description": "Tailles de paramètres conformes pour les schémas reposant sur le logarithme discret modulaire."}, {"id": "crypto-3-3", "ref": "RègleECp", "title": "Respecter les exigences sur les courbes elliptiques sur GF(p)", "description": "Tailles et choix de courbes conformes (256 bits minimum, courbes recommandées)."}, {"id": "crypto-3-4", "ref": "RègleEC2", "title": "Respecter les exigences sur les courbes elliptiques sur GF(2^n)", "description": "Tailles et choix de courbes binaires conformes."}, {"id": "crypto-3-5", "ref": "RèglePQNonRégression", "title": "Maintenir une non-régression face au quantique", "description": "Les mécanismes post-quantiques utilisés ne doivent pas dégrader la sécurité par rapport aux mécanismes classiques (cryptosystème hybride recommandé)."}]}, {"id": "crypto-4", "title": "Génération d'aléa", "items": [{"id": "crypto-4-1", "ref": "RègleArchiGDA-3", "title": "Définir une architecture de générateur d'aléa conforme", "description": "Architecture incluant générateur physique et retraitement algorithmique."}, {"id": "crypto-4-2", "ref": "RègleArchiGDA-4", "title": "Sécuriser la mémoire non volatile du générateur d'aléa", "description": "Précautions sur l'utilisation d'une mémoire non volatile dans la génération d'aléa."}, {"id": "crypto-4-3", "ref": "RègleArchiGVA-2", "title": "Évaluer le générateur véritablement aléatoire", "description": "Le générateur physique d'aléa doit être évalué et caractérisé."}]}, {"id": "crypto-5", "title": "Gestion de clés (rappels)", "items": [{"id": "crypto-5-1", "ref": "RègleGestSym-3", "title": "Respecter les règles de gestion des clés symétriques", "description": "Gestion des clés symétriques conforme aux exigences de l'annexe B2."}, {"id": "crypto-5-2", "ref": "RègleGestAsym-2", "title": "Respecter les règles de gestion des bi-clés asymétriques", "description": "Gestion des clés asymétriques conforme aux exigences de l'annexe B2."}]}]}]};
+
+/* =========================================================================
+   2. ÉTAT & STORAGE
+   ========================================================================= */
+const STORAGE_KEY = 'rgs-tracker-v1';
+const STATUSES = {
+  todo:     { label: 'Non commencé', cls: 's-todo',     color: '#64748b' },
+  progress: { label: 'En cours',     cls: 's-progress', color: '#d97706' },
+  ok:       { label: 'Conforme',     cls: 's-ok',       color: '#16a34a' },
+  na:       { label: 'Non applicable', cls: 's-na',     color: '#6366f1' }
+};
+
+let state = {
+  items: {},   // id -> { status, owner, due, evidence, comment, updatedAt }
+  audit: [],   // {ts, itemId, itemRef, field, before, after}
+  view: 'dashboard',
+  filters: { search: '', status: 'all', section: 'all' }
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      state.items = parsed.items || {};
+      state.audit = parsed.audit || [];
+    }
+  } catch(e) { console.warn('Failed to load state', e); }
+  // initialize missing items as todo
+  for (const sec of REFERENTIEL.sections) {
+    for (const sub of sec.subsections) {
+      for (const it of sub.items) {
+        if (!state.items[it.id]) {
+          state.items[it.id] = { status: 'todo', owner: '', due: '', evidence: '', comment: '', updatedAt: null };
+        }
+      }
+    }
+  }
+}
+
+function saveState() {
+  const toSave = { items: state.items, audit: state.audit };
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+}
+
+/* =========================================================================
+   3. UTILITIES
+   ========================================================================= */
+function $(sel, root) { return (root || document).querySelector(sel); }
+function $$(sel, root) { return Array.from((root || document).querySelectorAll(sel)); }
+function el(tag, attrs, ...children) {
+  const e = document.createElement(tag);
+  if (attrs) {
+    for (const [k,v] of Object.entries(attrs)) {
+      if (k === 'class') e.className = v;
+      else if (k === 'style') e.style.cssText = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2).toLowerCase(), v);
+      else if (k === 'html') e.innerHTML = v;
+      else if (v != null) e.setAttribute(k, v);
+    }
+  }
+  for (const c of children.flat()) {
+    if (c == null) continue;
+    if (typeof c === 'string') e.appendChild(document.createTextNode(c));
+    else e.appendChild(c);
+  }
+  return e;
+}
+function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtDateTime(ts) {
+  if (!ts) return '';
+  const d = new Date(ts);
+  return d.toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+function fmtDate(s) {
+  if (!s) return '';
+  const d = new Date(s);
+  if (isNaN(d)) return s;
+  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+}
+function flatItems() {
+  const out = [];
+  for (const sec of REFERENTIEL.sections) {
+    for (const sub of sec.subsections) {
+      for (const it of sub.items) {
+        out.push({ ...it, sectionId: sec.id, sectionCode: sec.code, sectionTitle: sec.title, sectionSource: sec.source, subsectionId: sub.id, subsectionTitle: sub.title });
+      }
+    }
+  }
+  return out;
+}
+function getItemMeta(itemId) {
+  for (const sec of REFERENTIEL.sections) {
+    for (const sub of sec.subsections) {
+      for (const it of sub.items) {
+        if (it.id === itemId) return { ...it, sectionId: sec.id, sectionCode: sec.code, sectionTitle: sec.title, sectionSource: sec.source, subsectionTitle: sub.title };
+      }
+    }
+  }
+  return null;
+}
+function computeKpis(scope) {
+  const items = scope || flatItems();
+  const total = items.length;
+  let ok=0, progress=0, todo=0, na=0;
+  for (const it of items) {
+    const s = state.items[it.id]?.status || 'todo';
+    if (s === 'ok') ok++;
+    else if (s === 'progress') progress++;
+    else if (s === 'na') na++;
+    else todo++;
+  }
+  const applicable = total - na;
+  const compliance = applicable > 0 ? Math.round((ok / applicable) * 100) : 0;
+  return { total, ok, progress, todo, na, applicable, compliance };
+}
+
+/* =========================================================================
+   4. TOAST + MODALS
+   ========================================================================= */
+let toastTimer;
+function toast(msg, type) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type ? ' '+type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.classList.remove('show'); }, 3000);
+}
+function openModal(id) { $('#'+id).classList.add('open'); }
+function closeModal(id) { $('#'+id).classList.remove('open'); }
+document.addEventListener('click', e => {
+  if (e.target.matches('[data-close-modal]')) {
+    e.target.closest('.modal-overlay')?.classList.remove('open');
+  } else if (e.target.classList.contains('modal-overlay')) {
+    e.target.classList.remove('open');
+  }
+});
+
+/* =========================================================================
+   5. NAVIGATION
+   ========================================================================= */
+function navigate(view, opt) {
+  state.view = view;
+  $$('.nav-item').forEach(n => {
+    const v = n.getAttribute('data-view');
+    const s = n.getAttribute('data-section');
+    if (v === view && !opt?.sectionId) n.classList.add('active');
+    else if (s && opt?.sectionId === s) n.classList.add('active');
+    else n.classList.remove('active');
+  });
+  const labels = { dashboard:'Tableau de bord', requirements:'Exigences', audit:"Journal d'audit", settings:'Paramètres' };
+  $('#bc-current').textContent = opt?.title || labels[view] || '—';
+  const container = $('#view-container');
+  container.innerHTML = '';
+  if (view === 'dashboard') renderDashboard(container);
+  else if (view === 'requirements') renderRequirements(container, opt);
+  else if (view === 'audit') renderAudit(container);
+  else if (view === 'settings') renderSettings(container);
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================================
+   6. SIDEBAR SECTIONS
+   ========================================================================= */
+function renderSectionNav() {
+  const root = $('#section-nav');
+  root.innerHTML = '';
+  for (const sec of REFERENTIEL.sections) {
+    const items = sec.subsections.flatMap(s => s.items);
+    const k = computeKpis(items);
+    const node = el('div', { class:'nav-item', 'data-view':'requirements', 'data-section':sec.id, onclick: () => navigate('requirements', { sectionId: sec.id, title: sec.code }) },
+      el('svg', { xmlns:'http://www.w3.org/2000/svg', fill:'none', viewBox:'0 0 24 24', stroke:'currentColor', html: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>'}),
+      sec.code,
+      el('span', { class:'count' }, String(k.total))
+    );
+    root.appendChild(node);
+  }
+}
+
+/* =========================================================================
+   7. VIEW: DASHBOARD
+   ========================================================================= */
+function renderKpis(target, k) {
+  const node = el('div', { class:'kpis' });
+  node.innerHTML = `
+    <div class="kpi kpi-total">
+      <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg></div>
+      <div class="kpi-label">Exigences totales</div>
+      <div class="kpi-value">${k.total}</div>
+      <div class="kpi-delta">${k.applicable} applicables · ${k.na} non applicables</div>
+      <div class="kpi-bar">
+        <span class="seg-ok" style="width:${k.total?(k.ok/k.total*100):0}%"></span>
+        <span class="seg-progress" style="width:${k.total?(k.progress/k.total*100):0}%"></span>
+        <span class="seg-na" style="width:${k.total?(k.na/k.total*100):0}%"></span>
+        <span class="seg-todo" style="width:${k.total?(k.todo/k.total*100):0}%"></span>
+      </div>
+    </div>
+    <div class="kpi kpi-ok">
+      <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div class="kpi-label">Conformité</div>
+      <div class="kpi-value">${k.compliance}<span style="font-size:18px;color:var(--text-muted);">%</span></div>
+      <div class="kpi-delta">${k.ok} / ${k.applicable} exigences conformes</div>
+    </div>
+    <div class="kpi kpi-progress">
+      <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div class="kpi-label">En cours</div>
+      <div class="kpi-value">${k.progress}</div>
+      <div class="kpi-delta">Plans d'action engagés</div>
+    </div>
+    <div class="kpi kpi-todo">
+      <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/></svg></div>
+      <div class="kpi-label">À traiter</div>
+      <div class="kpi-value">${k.todo}</div>
+      <div class="kpi-delta">Non commencé</div>
+    </div>
+    <div class="kpi kpi-na">
+      <div class="kpi-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+      <div class="kpi-label">Non applicables</div>
+      <div class="kpi-value">${k.na}</div>
+      <div class="kpi-delta">Hors périmètre justifié</div>
+    </div>
+  `;
+  target.appendChild(node);
+}
+
+function svgDonut(values) {
+  // values: [{label, count, color}]
+  const total = values.reduce((s,v) => s+v.count, 0) || 1;
+  const cx=80, cy=80, r=60, sw=20;
+  const C = 2*Math.PI*r;
+  let offset = 0;
+  const segs = values.map(v => {
+    const frac = v.count/total;
+    const len = C*frac;
+    const dash = `${len} ${C-len}`;
+    const dashoff = -offset;
+    offset += len;
+    return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${v.color}" stroke-width="${sw}" stroke-dasharray="${dash}" stroke-dashoffset="${dashoff}" transform="rotate(-90 ${cx} ${cy})" />`;
+  }).join('');
+  return `<svg class="donut" viewBox="0 0 160 160">
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="${sw}"/>
+    ${segs}
+  </svg>`;
+}
+
+function renderDashboard(root) {
+  const items = flatItems();
+  const k = computeKpis(items);
+
+  root.appendChild(el('div', { class:'view' },
+    (() => {
+      const v = el('div');
+      v.innerHTML = `
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Tableau de bord</h2>
+            <p class="view-subtitle">Vue consolidée de l'avancement de conformité RGS v2.0 (${REFERENTIEL.sections.length} sections, ${k.total} exigences)</p>
+          </div>
+        </div>
+      `;
+      return v;
+    })()
+  ));
+
+  const view = root.querySelector('.view');
+
+  // KPIs
+  renderKpis(view, k);
+
+  // Charts row
+  const charts = el('div', { class:'grid-2' });
+
+  // Donut
+  const donut = el('div', { class:'card' });
+  donut.innerHTML = `
+    <div class="card-header"><h3 class="card-title">Répartition par statut</h3></div>
+    <div class="chart-wrap">
+      ${svgDonut([
+        { label:'Conforme',       count:k.ok,       color: STATUSES.ok.color },
+        { label:'En cours',       count:k.progress, color: STATUSES.progress.color },
+        { label:'Non applicable', count:k.na,       color: STATUSES.na.color },
+        { label:'Non commencé',   count:k.todo,     color: STATUSES.todo.color }
+      ])}
+      <div class="donut-legend">
+        <div class="legend-row"><span class="legend-dot" style="background:${STATUSES.ok.color}"></span><span class="legend-name">Conforme</span><span class="legend-value">${k.ok}</span></div>
+        <div class="legend-row"><span class="legend-dot" style="background:${STATUSES.progress.color}"></span><span class="legend-name">En cours</span><span class="legend-value">${k.progress}</span></div>
+        <div class="legend-row"><span class="legend-dot" style="background:${STATUSES.todo.color}"></span><span class="legend-name">Non commencé</span><span class="legend-value">${k.todo}</span></div>
+        <div class="legend-row"><span class="legend-dot" style="background:${STATUSES.na.color}"></span><span class="legend-name">Non applicable</span><span class="legend-value">${k.na}</span></div>
+      </div>
+    </div>
+  `;
+  charts.appendChild(donut);
+
+  // Bars per section
+  const bars = el('div', { class:'card' });
+  bars.innerHTML = `
+    <div class="card-header"><h3 class="card-title">Avancement par section RGS</h3></div>
+    <div class="bars">
+      ${REFERENTIEL.sections.map(sec => {
+        const it = sec.subsections.flatMap(s => s.items);
+        const kk = computeKpis(it);
+        return `<div class="bar-row">
+          <div class="bar-label" title="${escapeHtml(sec.title)}">${sec.code}</div>
+          <div class="bar-track">
+            <span style="width:${kk.total?(kk.ok/kk.total*100):0}%;background:${STATUSES.ok.color}"></span>
+            <span style="width:${kk.total?(kk.progress/kk.total*100):0}%;background:${STATUSES.progress.color}"></span>
+            <span style="width:${kk.total?(kk.na/kk.total*100):0}%;background:${STATUSES.na.color}"></span>
+            <span style="width:${kk.total?(kk.todo/kk.total*100):0}%;background:${STATUSES.todo.color}"></span>
+          </div>
+          <div class="bar-stat">${kk.ok}/${kk.total}</div>
+        </div>`;
+      }).join('')}
+    </div>
+  `;
+  charts.appendChild(bars);
+  view.appendChild(charts);
+
+  // Top items à traiter
+  const todo = items
+    .filter(it => (state.items[it.id]?.status || 'todo') !== 'ok' && (state.items[it.id]?.status || 'todo') !== 'na')
+    .sort((a,b) => {
+      const sa = state.items[a.id]?.status || 'todo';
+      const sb = state.items[b.id]?.status || 'todo';
+      // progress before todo (closer to ok), then by section
+      const order = { progress: 0, todo: 1 };
+      return (order[sa] - order[sb]) || a.id.localeCompare(b.id);
+    })
+    .slice(0, 10);
+
+  const topCard = el('div', { class:'card' });
+  topCard.innerHTML = `<div class="card-header">
+    <div><h3 class="card-title">Exigences prioritaires</h3><p class="card-subtitle">10 premières exigences à finaliser</p></div>
+    <button class="btn btn-ghost" onclick="navigate('requirements')">Voir toutes →</button>
+  </div>`;
+  const tb = el('div', { class:'table-wrap' });
+  tb.innerHTML = `<table class="tbl"><thead><tr>
+    <th style="width:88px;">Réf.</th>
+    <th>Exigence</th>
+    <th style="width:120px;">Section</th>
+    <th style="width:140px;">Statut</th>
+    <th style="width:130px;">Responsable</th>
+  </tr></thead><tbody>${
+    todo.length === 0
+      ? '<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-muted);">Toutes les exigences applicables sont conformes.</td></tr>'
+      : todo.map(it => {
+        const s = state.items[it.id] || {};
+        const st = STATUSES[s.status || 'todo'];
+        return `<tr onclick="openItemModal('${it.id}')">
+          <td class="ref">${escapeHtml(it.ref || it.id)}</td>
+          <td><div class="item-title">${escapeHtml(it.title)}</div><div class="item-desc">${escapeHtml(it.subsectionTitle)}</div></td>
+          <td><span class="tag">${escapeHtml(it.sectionCode)}</span></td>
+          <td><span class="status ${st.cls}">${st.label}</span></td>
+          <td style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(s.owner || '—')}</td>
+        </tr>`;
+      }).join('')
+  }</tbody></table>`;
+  topCard.appendChild(tb);
+  view.appendChild(topCard);
+}
+
+/* =========================================================================
+   8. VIEW: REQUIREMENTS
+   ========================================================================= */
+function renderRequirements(root, opt) {
+  if (opt?.sectionId) state.filters.section = opt.sectionId;
+
+  root.appendChild(el('div', { class:'view' }));
+  const view = root.querySelector('.view');
+
+  // Header
+  const hdr = el('div');
+  const isSectionScope = state.filters.section !== 'all';
+  const scopeSection = isSectionScope ? REFERENTIEL.sections.find(s => s.id === state.filters.section) : null;
+  hdr.innerHTML = `
+    <div class="view-header">
+      <div>
+        <h2 class="view-title">${scopeSection ? escapeHtml(scopeSection.code) + ' — ' + escapeHtml(scopeSection.title) : 'Exigences RGS'}</h2>
+        <p class="view-subtitle">${scopeSection ? escapeHtml(scopeSection.description) : 'Suivi détaillé de chaque exigence du référentiel'}</p>
+      </div>
+    </div>
+  `;
+  view.appendChild(hdr);
+
+  // KPI for current scope
+  const scopeItems = isSectionScope
+    ? scopeSection.subsections.flatMap(s => s.items).map(it => ({...it, sectionId: scopeSection.id, sectionCode: scopeSection.code, sectionSource: scopeSection.source }))
+    : flatItems();
+  renderKpis(view, computeKpis(scopeItems));
+
+  // Filters
+  const filters = el('div', { class:'filters' });
+  filters.innerHTML = `
+    <div class="search-input">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 110-16 8 8 0 010 16z"/></svg>
+      <input type="text" id="f-search" placeholder="Rechercher dans les exigences (titre, référence, description)…" value="${escapeHtml(state.filters.search)}">
+    </div>
+    <select class="select-input" id="f-section">
+      <option value="all">Toutes les sections</option>
+      ${REFERENTIEL.sections.map(s => `<option value="${s.id}" ${state.filters.section===s.id?'selected':''}>${escapeHtml(s.code)} — ${escapeHtml(s.title)}</option>`).join('')}
+    </select>
+    <div class="filter-group">
+      <span class="chip ${state.filters.status==='all'?'active':''}" data-status="all">Tous</span>
+      <span class="chip ${state.filters.status==='todo'?'active':''}" data-status="todo">Non commencé</span>
+      <span class="chip ${state.filters.status==='progress'?'active':''}" data-status="progress">En cours</span>
+      <span class="chip ${state.filters.status==='ok'?'active':''}" data-status="ok">Conforme</span>
+      <span class="chip ${state.filters.status==='na'?'active':''}" data-status="na">Non applicable</span>
+    </div>
+  `;
+  view.appendChild(filters);
+
+  $('#f-search', filters).addEventListener('input', e => { state.filters.search = e.target.value; renderReqList(); });
+  $('#f-section', filters).addEventListener('change', e => { state.filters.section = e.target.value; navigate('requirements'); });
+  $$('.chip', filters).forEach(c => c.addEventListener('click', () => {
+    state.filters.status = c.getAttribute('data-status');
+    $$('.chip', filters).forEach(x => x.classList.toggle('active', x === c));
+    renderReqList();
+  }));
+
+  // List container
+  const list = el('div', { id:'req-list' });
+  view.appendChild(list);
+
+  renderReqList();
+}
+
+function renderReqList() {
+  const list = $('#req-list');
+  if (!list) return;
+  list.innerHTML = '';
+  const q = state.filters.search.trim().toLowerCase();
+
+  const sectionsToShow = state.filters.section === 'all'
+    ? REFERENTIEL.sections
+    : REFERENTIEL.sections.filter(s => s.id === state.filters.section);
+
+  let totalRendered = 0;
+
+  for (const sec of sectionsToShow) {
+    const matchingItems = [];
+    for (const sub of sec.subsections) {
+      for (const it of sub.items) {
+        const s = state.items[it.id]?.status || 'todo';
+        if (state.filters.status !== 'all' && s !== state.filters.status) continue;
+        if (q && !(`${it.title} ${it.ref||''} ${it.description||''} ${sub.title}`).toLowerCase().includes(q)) continue;
+        matchingItems.push({ item: it, subsection: sub });
+      }
+    }
+    if (matchingItems.length === 0) continue;
+    totalRendered += matchingItems.length;
+    const k = computeKpis(matchingItems.map(m => m.item));
+
+    const group = el('div', { class:'section-group' });
+    group.innerHTML = `
+      <div class="section-header">
+        <span class="section-code">${escapeHtml(sec.code)}</span>
+        <span class="section-title">${escapeHtml(sec.title)}</span>
+        <span class="section-meta">${matchingItems.length} exigences</span>
+        <div class="section-progress" title="${k.ok} conformes / ${k.total}">
+          <span style="width:${k.total?(k.ok/k.total*100):0}%;background:${STATUSES.ok.color}"></span>
+          <span style="width:${k.total?(k.progress/k.total*100):0}%;background:${STATUSES.progress.color}"></span>
+          <span style="width:${k.total?(k.na/k.total*100):0}%;background:${STATUSES.na.color}"></span>
+          <span style="width:${k.total?(k.todo/k.total*100):0}%;background:${STATUSES.todo.color}"></span>
+        </div>
+      </div>
+      <div class="section-table-wrap"></div>
+    `;
+    const wrap = group.querySelector('.section-table-wrap');
+
+    // Group by subsection
+    const bySub = {};
+    for (const m of matchingItems) {
+      (bySub[m.subsection.id] = bySub[m.subsection.id] || { subsection: m.subsection, items: [] }).items.push(m.item);
+    }
+
+    for (const subId of Object.keys(bySub)) {
+      const { subsection, items } = bySub[subId];
+      wrap.appendChild(el('div', { class:'subsection' }, subsection.title));
+      const table = el('table', { class:'tbl' });
+      table.innerHTML = `<thead><tr>
+        <th style="width:120px;">Réf.</th>
+        <th>Exigence</th>
+        <th style="width:140px;">Statut</th>
+        <th style="width:130px;">Responsable</th>
+        <th style="width:110px;">Date cible</th>
+      </tr></thead><tbody>${
+        items.map(it => {
+          const s = state.items[it.id] || {};
+          const st = STATUSES[s.status || 'todo'];
+          return `<tr onclick="openItemModal('${it.id}')">
+            <td class="ref">${escapeHtml(it.ref || it.id)}</td>
+            <td><div class="item-title">${escapeHtml(it.title)}</div><div class="item-desc">${escapeHtml(it.description||'')}</div></td>
+            <td><span class="status ${st.cls}">${st.label}</span></td>
+            <td style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(s.owner || '—')}</td>
+            <td style="font-size:12.5px;color:var(--text-muted);">${escapeHtml(fmtDate(s.due))}</td>
+          </tr>`;
+        }).join('')
+      }</tbody>`;
+      wrap.appendChild(table);
+    }
+
+    list.appendChild(group);
+  }
+
+  if (totalRendered === 0) {
+    list.appendChild(el('div', { class:'empty' }, (() => {
+      const d = document.createElement('div');
+      d.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 110-16 8 8 0 010 16z"/></svg>
+        <h4>Aucune exigence ne correspond aux filtres</h4>
+        <p>Essayez d'élargir votre recherche ou de changer le statut sélectionné.</p>
+      `;
+      return d;
+    })()));
+  }
+}
+
+/* =========================================================================
+   9. VIEW: AUDIT LOG
+   ========================================================================= */
+function renderAudit(root) {
+  root.appendChild(el('div', { class:'view' }));
+  const view = root.querySelector('.view');
+  const hdr = el('div');
+  hdr.innerHTML = `
+    <div class="view-header">
+      <div>
+        <h2 class="view-title">Journal d'audit</h2>
+        <p class="view-subtitle">Historique horodaté de toutes les modifications enregistrées localement (${state.audit.length} événements)</p>
+      </div>
+      <button class="btn btn-ghost" id="btn-clear-audit">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M1 7h22M9 7V4a1 1 0 011-1h4a1 1 0 011 1v3"/></svg>
+        Vider le journal
+      </button>
+    </div>
+  `;
+  view.appendChild(hdr);
+
+  view.querySelector('#btn-clear-audit').addEventListener('click', () => {
+    if (!confirm("Vider le journal d'audit ? L'opération ne supprime pas l'état des exigences.")) return;
+    state.audit = []; saveState(); navigate('audit');
+    toast("Journal d'audit vidé", 'success');
+  });
+
+  if (state.audit.length === 0) {
+    view.appendChild(el('div', { class:'card empty' }, (() => {
+      const d = document.createElement('div');
+      d.innerHTML = `
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+        <h4>Aucun événement</h4>
+        <p>Les modifications apportées aux exigences apparaîtront ici.</p>
+      `;
+      return d;
+    })()));
+    return;
+  }
+
+  const card = el('div', { class:'card' });
+  card.innerHTML = `<div class="card-header"><h3 class="card-title">Historique</h3><p class="card-subtitle">Du plus récent au plus ancien</p></div>`;
+  const tl = el('div', { class:'timeline' });
+  // Sort desc
+  const sorted = [...state.audit].sort((a,b) => b.ts - a.ts);
+  for (const e of sorted.slice(0, 500)) {
+    const item = getItemMeta(e.itemId) || { title: '(supprimé)', sectionCode: '' };
+    const fieldLabels = { status:'statut', owner:'responsable', due:'date cible', evidence:'preuves', comment:'commentaires' };
+    const fl = fieldLabels[e.field] || e.field;
+    let beforeTxt = e.before == null || e.before === '' ? '∅' : (e.field === 'status' ? STATUSES[e.before]?.label : e.before);
+    let afterTxt  = e.after  == null || e.after  === '' ? '∅' : (e.field === 'status' ? STATUSES[e.after]?.label  : e.after);
+    if (typeof beforeTxt === 'string' && beforeTxt.length > 60) beforeTxt = beforeTxt.slice(0,60) + '…';
+    if (typeof afterTxt === 'string' && afterTxt.length > 60) afterTxt = afterTxt.slice(0,60) + '…';
+    const node = el('div', { class:'tl-item' });
+    node.innerHTML = `
+      <div class="tl-dot"></div>
+      <div class="tl-text">
+        <strong>${escapeHtml(e.itemRef || item.ref || e.itemId)}</strong> — ${escapeHtml(item.title || '')}
+        <div class="change">Champ <em>${escapeHtml(fl)}</em> : <s style="color:var(--text-faint);">${escapeHtml(String(beforeTxt))}</s> → <strong style="color:var(--text);">${escapeHtml(String(afterTxt))}</strong></div>
+      </div>
+      <div class="tl-time">${escapeHtml(fmtDateTime(e.ts))}</div>
+    `;
+    tl.appendChild(node);
+  }
+  card.appendChild(tl);
+  view.appendChild(card);
+}
+
+/* =========================================================================
+   10. VIEW: SETTINGS
+   ========================================================================= */
+function renderSettings(root) {
+  root.appendChild(el('div', { class:'view' }));
+  const view = root.querySelector('.view');
+  view.innerHTML = `
+    <div class="view-header">
+      <div>
+        <h2 class="view-title">Paramètres</h2>
+        <p class="view-subtitle">Export / import des données, réinitialisation et informations sur le référentiel</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><div><h3 class="card-title">Sauvegarde locale</h3><p class="card-subtitle">État stocké dans le navigateur (localStorage)</p></div></div>
+        <p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">Les données saisies sont conservées dans <code>localStorage</code> sous la clé <code>${STORAGE_KEY}</code>. Elles ne quittent pas votre poste sauf via les fonctions d'export.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="openModal('modal-export')">Exporter (chiffré)</button>
+          <button class="btn" onclick="openModal('modal-import')">Importer</button>
+          <button class="btn btn-danger" onclick="openModal('modal-reset')">Réinitialiser</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div><h3 class="card-title">Chiffrement</h3><p class="card-subtitle">Détails techniques</p></div></div>
+        <ul style="font-size:13px;color:var(--text-muted);padding-left:18px;margin:0;line-height:1.7;">
+          <li>Algorithme : <strong>AES-GCM 256 bits</strong></li>
+          <li>Dérivation : <strong>PBKDF2-SHA-256</strong> (250 000 itérations)</li>
+          <li>Sel : <strong>16 octets aléatoires</strong> (Web Crypto API)</li>
+          <li>IV : <strong>12 octets aléatoires</strong> par export</li>
+          <li>Stockage : aucun secret n'est conservé dans le navigateur</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><div><h3 class="card-title">Référentiel chargé</h3><p class="card-subtitle">Source : ${escapeHtml(REFERENTIEL.metadata.source)}</p></div></div>
+      <div class="bars">
+        ${REFERENTIEL.sections.map(sec => {
+          const it = sec.subsections.flatMap(s => s.items);
+          return `<div class="bar-row">
+            <div class="bar-label" title="${escapeHtml(sec.title)}"><strong>${sec.code}</strong></div>
+            <div class="bar-label" style="grid-column: span 1;">${escapeHtml(sec.title)}</div>
+            <div class="bar-stat">${it.length} ex.</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin-top:12px;">${escapeHtml(REFERENTIEL.metadata.note || '')}</p>
+    </div>
+  `;
+}
+
+/* =========================================================================
+   11. ITEM MODAL
+   ========================================================================= */
+let currentItemId = null;
+function openItemModal(itemId) {
+  const meta = getItemMeta(itemId);
+  if (!meta) return;
+  currentItemId = itemId;
+  const s = state.items[itemId] || {};
+  $('#m-item-title').textContent = meta.title;
+  $('#m-item-section').textContent = meta.sectionTitle + ' — ' + meta.subsectionTitle;
+  $('#m-item-ref').textContent = meta.ref || meta.id;
+  $('#m-item-section-tag').textContent = meta.sectionCode;
+  $('#m-item-source').textContent = 'Source : ' + (meta.sectionSource || '');
+  $('#m-item-desc').textContent = meta.description || '';
+  const radios = $$('input[name=m-status]');
+  radios.forEach(r => r.checked = (r.value === (s.status || 'todo')));
+  $('#m-item-owner').value = s.owner || '';
+  $('#m-item-due').value = s.due || '';
+  $('#m-item-evidence').value = s.evidence || '';
+  $('#m-item-comment').value = s.comment || '';
+  openModal('modal-item');
+}
+window.openItemModal = openItemModal;
+
+$('#m-item-save').addEventListener('click', () => {
+  if (!currentItemId) return;
+  const meta = getItemMeta(currentItemId);
+  const prev = state.items[currentItemId] || {};
+  const status = ($$('input[name=m-status]').find(r => r.checked) || {}).value || 'todo';
+  const next = {
+    status,
+    owner: $('#m-item-owner').value.trim(),
+    due: $('#m-item-due').value,
+    evidence: $('#m-item-evidence').value.trim(),
+    comment: $('#m-item-comment').value.trim(),
+    updatedAt: Date.now()
+  };
+  const fields = ['status','owner','due','evidence','comment'];
+  for (const f of fields) {
+    if ((prev[f]||'') !== (next[f]||'')) {
+      state.audit.push({ ts: Date.now(), itemId: currentItemId, itemRef: meta.ref || meta.id, field: f, before: prev[f] || '', after: next[f] || '' });
+    }
+  }
+  state.items[currentItemId] = next;
+  saveState();
+  closeModal('modal-item');
+  toast('Exigence enregistrée', 'success');
+  // Re-render current view
+  navigate(state.view, state.view==='requirements' ? { sectionId: state.filters.section !== 'all' ? state.filters.section : undefined } : undefined);
+  updateNavCounts();
+});
+
+/* =========================================================================
+   12. EXPORT / IMPORT (chiffré)
+   ========================================================================= */
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+
+function b64(buf) {
+  const bytes = new Uint8Array(buf);
+  let s = '';
+  for (let i=0; i<bytes.length; i++) s += String.fromCharCode(bytes[i]);
+  return btoa(s);
+}
+function unb64(s) {
+  const raw = atob(s);
+  const out = new Uint8Array(raw.length);
+  for (let i=0; i<raw.length; i++) out[i] = raw.charCodeAt(i);
+  return out;
+}
+
+async function deriveKey(password, salt) {
+  const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt','decrypt']
+  );
+}
+
+async function encryptPayload(payloadObj, password) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv   = crypto.getRandomValues(new Uint8Array(12));
+  const key  = await deriveKey(password, salt);
+  const data = enc.encode(JSON.stringify(payloadObj));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, data);
+  return {
+    format: 'rgs-tracker.encrypted.v1',
+    algo: 'AES-GCM-256',
+    kdf: 'PBKDF2-SHA256',
+    iterations: 250000,
+    salt: b64(salt),
+    iv: b64(iv),
+    ciphertext: b64(ct),
+    exportedAt: new Date().toISOString()
+  };
+}
+
+async function decryptPayload(encObj, password) {
+  if (encObj.format !== 'rgs-tracker.encrypted.v1') throw new Error('Format inconnu');
+  const salt = unb64(encObj.salt);
+  const iv   = unb64(encObj.iv);
+  const ct   = unb64(encObj.ciphertext);
+  const key  = await deriveKey(password, salt);
+  const pt   = await crypto.subtle.decrypt({ name:'AES-GCM', iv }, key, ct);
+  return JSON.parse(dec.decode(pt));
+}
+
+$('#btn-export').addEventListener('click', () => openModal('modal-export'));
+$('#btn-import').addEventListener('click', () => openModal('modal-import'));
+$('#btn-export-pdf').addEventListener('click', () => {
+  // ensure on requirements view (full) so all content is in the DOM
+  const prev = state.view;
+  const prevFilters = { ...state.filters };
+  state.filters = { search: '', status: 'all', section: 'all' };
+  navigate('requirements');
+  // add a print-only header
+  const view = document.querySelector('.view');
+  if (view && !view.querySelector('.print-header')) {
+    const h = document.createElement('div');
+    h.className = 'print-header print-only';
+    const k = computeKpis(flatItems());
+    h.innerHTML = `<h1>Rapport de conformité RGS v2.0</h1><p>Édité le ${new Date().toLocaleString('fr-FR')} — ${k.ok}/${k.applicable} exigences applicables conformes (${k.compliance}%)</p>`;
+    view.prepend(h);
+  }
+  setTimeout(() => {
+    window.print();
+    state.filters = prevFilters;
+    navigate(prev);
+  }, 200);
+});
+
+$('#btn-do-export').addEventListener('click', async () => {
+  const plain = $('#exp-plain').checked;
+  const payload = { format: 'rgs-tracker.v1', exportedAt: new Date().toISOString(), state: { items: state.items, audit: state.audit } };
+  let blobContent, filename;
+  if (plain) {
+    blobContent = JSON.stringify(payload, null, 2);
+    filename = `rgs-tracker_${new Date().toISOString().slice(0,10)}.json`;
+  } else {
+    const pwd = $('#exp-pwd').value;
+    const pwd2 = $('#exp-pwd2').value;
+    if (!pwd || pwd.length < 8) { toast('Mot de passe trop court (8 caractères min.)', 'error'); return; }
+    if (pwd !== pwd2) { toast('Les mots de passe ne correspondent pas', 'error'); return; }
+    try {
+      const enc = await encryptPayload(payload, pwd);
+      blobContent = JSON.stringify(enc, null, 2);
+      filename = `rgs-tracker_chiffre_${new Date().toISOString().slice(0,10)}.json`;
+    } catch (e) {
+      console.error(e); toast('Échec du chiffrement', 'error'); return;
+    }
+  }
+  const blob = new Blob([blobContent], { type:'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+  closeModal('modal-export');
+  $('#exp-pwd').value = ''; $('#exp-pwd2').value = ''; $('#exp-plain').checked = false;
+  toast('Export téléchargé', 'success');
+});
+
+$('#btn-do-import').addEventListener('click', async () => {
+  const f = $('#imp-file').files[0];
+  if (!f) { toast('Sélectionnez un fichier', 'error'); return; }
+  const txt = await f.text();
+  let parsed;
+  try { parsed = JSON.parse(txt); } catch(e) { toast('Fichier JSON invalide', 'error'); return; }
+  try {
+    let payload;
+    if (parsed.format === 'rgs-tracker.encrypted.v1') {
+      const pwd = $('#imp-pwd').value;
+      if (!pwd) { toast('Mot de passe requis pour ce fichier', 'error'); return; }
+      payload = await decryptPayload(parsed, pwd);
+    } else if (parsed.format === 'rgs-tracker.v1') {
+      payload = parsed;
+    } else {
+      throw new Error('Format inconnu');
+    }
+    if (!payload?.state?.items) throw new Error('Contenu invalide');
+    state.items = payload.state.items;
+    state.audit = payload.state.audit || [];
+    saveState();
+    closeModal('modal-import');
+    $('#imp-file').value = ''; $('#imp-pwd').value = '';
+    toast('Import réussi', 'success');
+    navigate('dashboard');
+    updateNavCounts();
+  } catch (e) {
+    console.error(e);
+    toast('Échec de l\'import : mot de passe incorrect ou fichier corrompu', 'error');
+  }
+});
+
+$('#btn-do-reset').addEventListener('click', () => {
+  if ($('#reset-confirm').value.trim() !== 'REINITIALISER') {
+    toast('Confirmation requise', 'error'); return;
+  }
+  for (const k of Object.keys(state.items)) {
+    state.items[k] = { status:'todo', owner:'', due:'', evidence:'', comment:'', updatedAt:null };
+  }
+  state.audit = [];
+  saveState();
+  closeModal('modal-reset');
+  $('#reset-confirm').value = '';
+  toast('Données réinitialisées', 'success');
+  navigate('dashboard');
+  updateNavCounts();
+});
+
+/* =========================================================================
+   13. INIT
+   ========================================================================= */
+function updateNavCounts() {
+  const items = flatItems();
+  $('#nav-count-req').textContent = items.length;
+  $('#nav-count-audit').textContent = state.audit.length;
+  const k = computeKpis(items);
+  $('#footer-stats').innerHTML = `${k.ok}/${k.applicable} conformes · ${k.compliance}%`;
+}
+
+function bindNav() {
+  $$('.nav-item[data-view]').forEach(n => {
+    if (n.hasAttribute('data-section')) return; // section nav handled separately
+    n.addEventListener('click', () => navigate(n.getAttribute('data-view')));
+  });
+}
+
+function init() {
+  loadState();
+  renderSectionNav();
+  bindNav();
+  updateNavCounts();
+  navigate('dashboard');
+}
+
+init();
+</script>
+</body>
+</html>
